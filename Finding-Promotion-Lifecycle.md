@@ -15,11 +15,20 @@ The benchmark corpus is **never** copied into the product repository. Only the s
 
 ## States
 
-```text
-observed -> reviewed -> promoted -> fixed -> verified
-               |
-               +--> rejected          (reviewed alternate endings,
-               +--> policy-decision    each needs a reason and evidence)
+```mermaid
+stateDiagram-v2
+    direction LR
+    state "policy-decision" as policy_decision
+    [*] --> observed
+    observed --> reviewed
+    reviewed --> promoted
+    reviewed --> rejected: reason + evidence
+    reviewed --> policy_decision: reason + evidence
+    promoted --> fixed
+    fixed --> verified: both gates passed
+    verified --> [*]
+    rejected --> [*]
+    policy_decision --> [*]
 ```
 
 | State | What it records | What it does *not* claim |
@@ -38,6 +47,23 @@ Two review rules matter most:
 A disposition is never erased. If something materially changes later, it becomes a new observation.
 
 ## The two gates
+
+```mermaid
+sequenceDiagram
+    autonumber
+    participant B as redact-secret-benchmarks
+    participant P as redact-secret
+    B->>B: Observe gap (fixture ID, corpus hash, safe metadata)
+    B->>B: Review the expectation independently of any scanner
+    B->>P: Promote: focused issue + minimal synthetic reproducer
+    P->>P: Add regression fixture and fix the detector
+    P->>P: Gate 1 - conformance passes on every surface
+    P-->>B: Fixing commit
+    B->>B: Gate 2 - rerun the exact fixed candidate
+    B-->>P: Rerun evidence link
+    P->>P: Record both gates in benchmark-regressions.json
+    B->>B: Mark the known-gap record verified
+```
 
 A record reaches `verified` only when **both** are linked:
 

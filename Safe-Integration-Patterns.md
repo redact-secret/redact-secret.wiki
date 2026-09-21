@@ -6,9 +6,18 @@ The library does the detection. Whether secrets actually stay out of your logs, 
 
 A **sink** is anything that keeps or forwards text: a log line, a database row, a search index, a queue message, a model prompt, a tool call, an analytics event. Scan before the first one, not after.
 
-```text
-request ──► bound size ──► scan ──► enforce ──► log / store / forward
-             (bytes)                (block?)
+```mermaid
+flowchart LR
+    REQ[/"Request"/] --> B{"Within size<br/>limits?"}
+    B -- no --> X1["Reject<br/>log the code only"]
+    B -- yes --> S["scanAndRedact<br/>server policy"]
+    S -- error --> X2["Stop<br/>never forward raw input"]
+    S --> E{"Any block?"}
+    E -- yes --> X3["Reject"]
+    E -- no --> W{"Any warn?"}
+    W -- yes --> WR["Apply your<br/>warn rule"]
+    W -- no --> SINK["Log, store, index,<br/>model or tool context"]
+    WR --> SINK
 ```
 
 The most common mistake is a debug log of the raw request body placed above the scan call.

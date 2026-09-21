@@ -2,32 +2,29 @@
 
 Every `scan`, `redact`, and `scanAndRedact` call, on every runtime, runs through the same sequence inside the Rust core.
 
-```text
-UTF-8 input
-    |
-    v
-1. Invisible-character removal into a scan copy
-    |
-    v
-2. Built-in detector registry emits candidates
-    |
-    v
-3. Candidate validation, range translation back to the original input
-    |
-    v
-4. Ranking and overlap resolution
-    |
-    v
-5. Detected findings, ordered by position, with stable IDs
-    |
-    v
-6. Policy evaluation over safe metadata
-    |
-    v
-7. One-pass redaction
-    |
-    v
-Sanitized text + findings without matched values
+```mermaid
+flowchart TD
+    IN[/"UTF-8 input"/] --> LIM{{"Input bound check"}}
+    LIM --> S1
+
+    subgraph scan["Scan-copy coordinates"]
+        S1["1. Remove invisible characters<br/>into a scan copy"]
+        S2["2. Detectors emit candidates"]
+        S1 --> S2
+    end
+
+    subgraph orig["Original-input coordinates"]
+        S3["3. Validate candidates and<br/>translate ranges back"]
+        S4["4. Rank and resolve overlaps"]
+        S5["5. Findings ordered by position,<br/>stable IDs"]
+        S6["6. Policy over safe metadata"]
+        S7["7. One-pass redaction"]
+        S3 --> S4 --> S5 --> S6 --> S7
+    end
+
+    S2 --> S3
+    S6 -. "scan() returns here" .-> F[/"findings"/]
+    S7 --> OUT[/"sanitized text + findings<br/>no matched values"/]
 ```
 
 Before step 1, whole-input operations check the [input bound](Limits-and-Failure-Modes). The finding-count bound is checked once findings are known.

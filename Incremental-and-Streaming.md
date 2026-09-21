@@ -31,14 +31,40 @@ const c = session.finalize();
 // a.text + b.text + c.text === "api_key=<SECRET_1>\nordinary text"
 ```
 
+```mermaid
+sequenceDiagram
+    participant App
+    participant S as Incremental session
+    App->>S: append("api_key=SYNTHETIC_REVOKED_")
+    Note right of S: The value may continue, so it is retained
+    S-->>App: text proven safe so far (may be empty)
+    App->>S: append("INCREMENTAL_VALUE\nordinary text")
+    Note right of S: The line break closes the value.<br/>The finding is final and policy runs once.
+    S-->>App: text proven safe so far
+    App->>S: finalize()
+    S-->>App: everything still retained
+    Note over App,S: Concatenated output equals a whole-input scan of the same text
+```
+
 The exact split of output between `append` calls is an implementation detail. Only the concatenation is contractual.
 
 ## Lifecycle
 
-```text
-accepting --finalize()--> finalized
-    |------abort()------> aborted
-    '--error/limit------> failed
+```mermaid
+stateDiagram-v2
+    direction LR
+    state "accepting (append chunks)" as accepting
+    [*] --> accepting
+    accepting --> finalized: finalize()
+    accepting --> aborted: abort()
+    accepting --> failed: limit, callback error, invalid input
+    finalized --> [*]
+    aborted --> [*]
+    failed --> [*]
+    note right of failed
+        Retained plaintext is dropped.
+        Every later call raises INVALID_STATE.
+    end note
 ```
 
 - `abort()` discards retained text. Leaving Python's context manager aborts an unfinished session.

@@ -13,6 +13,17 @@ Detection says what a range looks like. **Policy** decides what to do about it. 
 
 The built-in policy runs in Rust and depends only on the finding's type and confidence:
 
+```mermaid
+flowchart TD
+    F["Finding<br/>type + confidence"] --> Q1{"type is<br/>private_key?"}
+    Q1 -- yes --> BL(["block"])
+    Q1 -- no --> Q2{"Always-redact type?<br/>provider tokens, bearer,<br/>JWT, connection string, OTP"}
+    Q2 -- yes --> RD(["redact"])
+    Q2 -- no --> Q3{"confidence<br/>is high?"}
+    Q3 -- yes --> RD
+    Q3 -- no --> WN(["warn"])
+```
+
 1. **`private_key` → `block`**, always.
 2. **Known credential types → `redact`**, at any confidence. This covers the provider tokens, `bearer_token`, `authorization_credential`, `jwt`, `connection_string_password`, and `otpauth_secret`. The list is [`ALWAYS_REDACT_TYPES`](https://github.com/redact-secret/redact-secret/blob/main/crates/secret-scan-core/src/policy.rs).
 3. **Everything else → `redact` at `high` confidence, `warn` otherwise.** This mainly covers contextual findings (`contextual_secret`) and a few deliberately **confidence-gated** provider types: Twilio auth token and API key secret, Datadog API and application keys, and New Relic license key. Their formats are too weak alone to redact at medium confidence.

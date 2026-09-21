@@ -25,6 +25,22 @@ Adapters version independently of the core, because hosts move on their own sche
 - **Python `logging`:** adds value-based redaction, which the standard library lacks.
 - **Langfuse and other masking callbacks:** no dedicated package. Pass `createMaskSecrets()` (JS) or `mask_secrets` (Python) as the host's `mask` function.
 
+### How adapters are layered
+
+Each adapter is a thin stack over the core. Only the top layer knows the host, and only the bottom layer calls the core, which is passed in rather than imported:
+
+```mermaid
+flowchart TB
+    HOST["Host: pino, OpenTelemetry,<br/>Python logging, Langfuse"] --> L3["L3 host seam<br/>matches the host structurally,<br/>never imports it"]
+    L3 --> L2["L2 value-tree walker<br/>depth, width, and leaf budgets"]
+    L2 --> L1["L1 mask-leaf<br/>one string, fails closed"]
+    L1 --> L0["L0 core scanAndRedact<br/>passed in"]
+    L2 -. "over budget" .-> M1["[REDACTED:LIMIT_EXCEEDED]"]
+    L2 -. "cycle" .-> M4["[REDACTED:CYCLE]"]
+    L1 -. "block finding" .-> M2["[REDACTED:BLOCKED]"]
+    L1 -. "any error" .-> M3["[REDACTED:ERROR]"]
+```
+
 ### How adapters fail
 
 Adapters walk structured values (objects, arrays, span attributes) under fixed budgets. They never let an error put text on the wire:

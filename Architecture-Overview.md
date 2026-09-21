@@ -2,22 +2,32 @@
 
 One Rust crate holds all detection, overlap resolution, policy evaluation, redaction, and incremental sanitization. Everything else is a thin surface over it.
 
-```text
-JavaScript                      Python          Rust          CLI
-   |                               |              |             |
-   +-> Node: N-API addon           +-> PyO3       |             |
-   +-> Browser/edge: WebAssembly       binding    |             |
-   |                               |              |             |
-   +-------------------------------+--------------+-------------+
-                                   |
-                                   v
-                         crates/secret-scan-core
-             detection -> overlap -> policy -> redaction
-                                   |
-                                   v
-                      safe text + safe metadata
+```mermaid
+flowchart TB
+    subgraph hosts["Host surfaces"]
+        JS["JavaScript<br/>@redact-secret/core"]
+        PY["Python<br/>redact_secret"]
+        RS["Rust<br/>redact_secret crate"]
+        CLI["CLI<br/>redact-secret"]
+    end
 
-                  conformance/ is the shared contract
+    JS --> NAPI["Node.js<br/>N-API addon"]
+    JS --> WASM["Browser, edge, Node fallback<br/>WebAssembly"]
+    PY --> PYO3["PyO3 extension"]
+
+    subgraph CORE["crates/secret-scan-core"]
+        direction LR
+        D["detection"] --> O["overlap"] --> P["policy"] --> R["redaction"]
+    end
+
+    NAPI --> CORE
+    WASM --> CORE
+    PYO3 --> CORE
+    RS --> CORE
+    CLI --> CORE
+    CORE --> OUT["safe text + safe metadata"]
+
+    CONF[("conformance/<br/>shared contract")] -. "every surface must pass" .-> CORE
 ```
 
 ## Components

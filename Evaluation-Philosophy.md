@@ -53,6 +53,28 @@ Under T1, a format that every tool misses can still be a scored positive, becaus
 | Tests against | Source and built artifacts | The **published npm package**, like any consumer |
 | Release gate? | Yes: conformance and qualification | No. Discovery failures become product issues, not release blockers. |
 
+```mermaid
+flowchart TB
+    subgraph product["redact-secret: prove"]
+        direction LR
+        CONF["Conformance corpus"] --> QUAL["Artifact qualification"] --> GATE(["Release"])
+    end
+
+    NPM[("npm<br/>@redact-secret/core")]
+
+    subgraph bench["redact-secret-benchmarks: discover"]
+        direction LR
+        CORP["Discovery corpora,<br/>variants, holdout"] --> RUN["Run published package<br/>and peer scanners"]
+        RUN --> GAP["Known-gap records"]
+        RUN --> EVID["Family support evidence"]
+    end
+
+    GATE -- publish --> NPM
+    NPM -- "installed like any consumer" --> RUN
+    GAP -. "promotion: minimal synthetic reproducer" .-> CONF
+    EVID -. "pinned support matrix" .-> QUAL
+```
+
 The split also keeps the AGPL-licensed TruffleHog binary well away from the product repository. The two repos meet through the [finding promotion lifecycle](Finding-Promotion-Lifecycle). The benchmark corpus is never copied into the product.
 
 ## Evidence rules that apply everywhere

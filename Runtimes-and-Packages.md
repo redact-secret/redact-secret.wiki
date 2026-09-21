@@ -32,6 +32,26 @@ All packages share one lockstep version and one `v{version}` tag.
 
 **Range units differ by runtime on purpose.** Each binding reports offsets in the unit its host language uses to index strings, so `text.slice(start, end)` works natively. The selected span is identical across runtimes; only the numbers differ. See [Offsets and Unicode](Offsets-and-Unicode).
 
+### How JavaScript picks an artifact
+
+```mermaid
+flowchart TD
+    I["await initialize()"] --> C{"Package export<br/>condition"}
+    C -- node --> A{"Matching native addon<br/>installed and loadable?"}
+    A -- yes --> AD["Native addon<br/>artifact() = addon"]
+    A -- no --> WF["WebAssembly fallback<br/>artifact() = wasm"]
+    C -- browser --> WB["WebAssembly<br/>fetched by the glue"]
+    C -- workerd --> WW["WebAssembly<br/>bundler-compiled module"]
+    AD --> P{"Version and profile<br/>match the entry point?"}
+    WF --> P
+    WB --> P
+    WW --> P
+    P -- yes --> OK(["Ready"])
+    P -- no --> ERR(["INITIALIZATION_FAILED"])
+```
+
+Vercel Edge resolves the `browser` condition, but its initialization fails there (see below).
+
 **JavaScript always calls `await initialize()` first.** On Node with a native addon this is close to a no-op. It stays in the shared contract so application code works unchanged on every runtime, and a loading failure surfaces in one place.
 
 ### Why Vercel Edge is unsupported

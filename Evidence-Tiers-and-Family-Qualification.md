@@ -76,6 +76,22 @@ A freeze does not make a family stable. It makes the detector's behavior a delib
 
 ## From evidence to documentation
 
+```mermaid
+flowchart LR
+    subgraph bench["redact-secret-benchmarks"]
+        EV["Engine evidence<br/>twin, benign, metamorphic,<br/>mutation, differential"] --> CL["classifyFamilySupport<br/>+ status-criteria.json"] --> SM["Generated<br/>support matrix"]
+    end
+
+    subgraph core["redact-secret"]
+        PIN["benchmarks/support-matrix.json<br/>pinned at a benchmark commit"] --> DOCS["README +<br/>docs/support-matrix.md"]
+        PIN --> DRIFT{"Release drift gate<br/>lost stable?"}
+        DRIFT -- "yes, not acknowledged" --> BLK(["Qualification fails"])
+        DRIFT -- no --> NOTES(["Release notes"])
+    end
+
+    SM -- pin --> PIN
+```
+
 The support matrix goes through four stages:
 
 1. It is generated in the benchmarks repository from this evidence.

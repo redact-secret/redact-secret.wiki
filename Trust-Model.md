@@ -6,21 +6,17 @@ Redact Secret is one control at one boundary. This page covers which boundary th
 
 The architecture separates intentional credential handling from ordinary text:
 
-```text
-Intentional credential path
-User -> Credential Manager -> Secret Vault -> Provider Gateway -> Provider
+```mermaid
+flowchart LR
+    subgraph intentional["Intentional credential path"]
+        direction LR
+        U1["User"] --> CM["Credential manager"] --> V[("Secret vault")] --> PG["Provider gateway"] --> PR["Provider"]
+    end
 
-Untrusted text path
-User / Tool / MCP / Log
-          |
-          v
-    Redact Secret
-          |
-          v
-     Sanitized Text
-          |
-          v
-Conversation / Context / Storage / Model
+    subgraph untrusted["Untrusted text path"]
+        direction LR
+        SRC["User, tool,<br/>MCP, log"] --> RSX{{"Redact Secret"}} --> ST["Sanitized text"] --> DST[("Conversation, context,<br/>storage, model")]
+    end
 ```
 
 A vault is supposed to hold secrets. Conversation history, model context, knowledge stores, logs, telemetry, and diagnostics are not. Redact Secret sits on the second path and catches credentials that ended up there by accident: pasted into a chat, echoed by a tool, or printed in a stack trace. It does not replace the first path.
@@ -32,6 +28,23 @@ Scanning in the browser or a desktop client lets the application warn the user, 
 It is not enforcement. The server cannot tell whether a request came from an up-to-date client that scanned, an old client, a modified client, a CLI, an SDK, an MCP integration, or an agent calling the API directly.
 
 ## Server scanning is the enforcement boundary
+
+```mermaid
+flowchart LR
+    subgraph client["Client: preventive UX"]
+        IN["User input"] --> CS["scanAndRedact<br/>browser policy"]
+        CS -. "findings" .-> UX["Warn the user"]
+    end
+
+    OTHER["CLI, SDK, agent,<br/>old or modified client"] --> REQ
+    CS --> REQ[/"Request"/]
+
+    subgraph server["Server: enforcement boundary"]
+        REQ --> SS["scanAndRedact<br/>server policy"] --> E{"Any block?"}
+        E -- yes --> REJ["Reject"]
+        E -- no --> SINK["Log, store,<br/>model context"]
+    end
+```
 
 The server must scan again, even when the client already did. It should do so **before** any of these:
 

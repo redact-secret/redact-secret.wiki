@@ -15,6 +15,16 @@ Each candidate is ranked by these keys, in strict priority order:
 
 The last two keys make the result fully deterministic even when everything else ties.
 
+When two candidates compete, the first key that differs decides. A tie moves on to the next key:
+
+```mermaid
+flowchart LR
+    K1["1. Resolved action<br/>block > redact ><br/>warn > allow"] -- tie --> K2["2. Specificity<br/>private-key > provider ><br/>structural > contextual ><br/>entropy"]
+    K2 -- tie --> K3["3. Confidence<br/>high > medium > low"]
+    K3 -- tie --> K4["4. Narrower<br/>span"]
+    K4 -- tie --> K5["5. Registration order<br/>6. Emission order"]
+```
+
 ## Selection: best total weight, not greedy
 
 The pipeline does not simply take the top-ranked candidate and drop everything that overlaps it. It selects the set of mutually non-overlapping candidates whose **combined** evidence weight is highest. This is classic weighted-interval scheduling, solved exactly in `O(n log n)`.
