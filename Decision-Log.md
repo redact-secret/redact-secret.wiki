@@ -1,5 +1,7 @@
 # Decision log
 
+🌐 **English** · [한국어](Decision-Log-KO)
+
 Significant choices in Redact Secret are recorded as **decision records** (ADRs) in the repositories, not in chat threads or issue comments. This page is a topical index. The records themselves are authoritative, and the wiki pages link to them where they explain a behavior.
 
 ## How decisions work

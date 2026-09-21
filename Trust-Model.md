@@ -1,5 +1,7 @@
 # Trust model
 
+🌐 **English** · [한국어](Trust-Model-KO)
+
 Redact Secret is one control at one boundary. This page covers which boundary that is, who the library trusts, and what stays the application's job.
 
 ## Two paths for credentials

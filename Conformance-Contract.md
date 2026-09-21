@@ -1,5 +1,7 @@
 # Conformance contract
 
+🌐 **English** · [한국어](Conformance-Contract-KO)
+
 The conformance corpus is the single, executable definition of correct behavior. The Rust core, every binding, every built artifact, and the CLI must produce the same findings for every fixture. If they don't, the release is blocked.
 
 It lives in [`conformance/`](https://github.com/redact-secret/redact-secret/tree/main/conformance) in the core repository. It is a hand-maintained dataset, not a detector implementation.

@@ -1,5 +1,7 @@
 # Runtimes and packages
 
+🌐 **English** · [한국어](Runtimes-and-Packages-KO)
+
 Every surface runs the same Rust core. Bindings translate values, ranges, and errors; none of them has its own detector. Details below reflect `0.1.0-beta.5`.
 
 ## Packages

@@ -1,5 +1,7 @@
 # Versioning and release status
 
+🌐 **English** · [한국어](Versioning-and-Release-Status-KO)
+
 Redact Secret is in **public beta**. Every package is at `0.1.0-beta.N`, and no stable release exists yet. This page explains how versions work, what has shipped, and what it will take to reach `0.1.0` stable.
 
 For the authoritative record of each published version, see [release status](https://github.com/redact-secret/redact-secret/blob/main/docs/releases/status.md).

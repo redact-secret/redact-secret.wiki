@@ -1,5 +1,7 @@
 # Security assurance
 
+🌐 **English** · [한국어](Security-Assurance-KO)
+
 A secret scanner handles the exact data it is meant to protect, so it is itself an attack surface. This page lists the controls that keep Redact Secret from becoming the leak, the crash, or the supply-chain weak point.
 
 ## No plaintext exposure by construction

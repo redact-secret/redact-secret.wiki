@@ -1,5 +1,7 @@
 # Non-goals and limitations
 
+🌐 **English** · [한국어](Non-Goals-and-Limitations-KO)
+
 This page covers what Redact Secret does not do, either by design or because of how it works. Read it before relying on the library for a security decision.
 
 ## Non-goals

@@ -1,5 +1,7 @@
 # Incremental and streaming
 
+🌐 **English** · [한국어](Incremental-and-Streaming-KO)
+
 Text often arrives in pieces: an LLM response streaming token by token, a tool's stdout, a log pipeline, an HTTP body. Scanning each piece on its own is **unsafe**, because a credential can straddle any chunk boundary:
 
 ```text

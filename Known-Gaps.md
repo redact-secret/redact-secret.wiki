@@ -1,5 +1,7 @@
 # Known gaps
 
+🌐 **English** · [한국어](Known-Gaps-KO)
+
 These are specific, tracked shortfalls, as distinct from the by-design [non-goals](Non-Goals-and-Limitations). Each one has an owner record, and this page links to it rather than restating status that changes often. Snapshot: after `0.1.0-beta.5`.
 
 ## Unsupported credential families

@@ -1,5 +1,7 @@
 # What is Redact Secret
 
+🌐 **English** · [한국어](What-Is-Redact-Secret-KO)
+
 Redact Secret finds credentials in text and replaces them with placeholders **before that text goes somewhere it should not**: a log, a database, a search index, a tool call, or a language model's context.
 
 ```text

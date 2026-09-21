@@ -1,5 +1,7 @@
 # Policy and actions
 
+🌐 **English** · [한국어](Policy-and-Actions-KO)
+
 Detection says what a range looks like. **Policy** decides what to do about it. Every finding gets exactly one of four actions:
 
 | Action | Text in `scanAndRedact` output | Meaning for the application |

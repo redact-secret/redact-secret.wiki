@@ -1,5 +1,7 @@
 # Safe integration patterns
 
+🌐 **English** · [한국어](Safe-Integration-Patterns-KO)
+
 The library does the detection. Whether secrets actually stay out of your logs, databases, and model context depends on where you call it and what you do with the result. These patterns follow the [trust model](Trust-Model). The repository ships a runnable, tested version as [`examples/safe-integration`](https://github.com/redact-secret/redact-secret/tree/main/examples/safe-integration).
 
 ## 1. Scan before the first sink

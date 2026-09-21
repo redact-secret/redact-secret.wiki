@@ -1,5 +1,7 @@
 # Tradeoff philosophy
 
+🌐 **English** · [한국어](Tradeoff-Philosophy-KO)
+
 Every detector sits between two failures. A **false positive** rewrites or flags text that was not a secret. A **false negative** lets a real secret through. No detector avoids both, so the project's rule is to choose one deliberately and write the choice down.
 
 ## The rule

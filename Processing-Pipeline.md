@@ -1,5 +1,7 @@
 # Processing pipeline
 
+🌐 **English** · [한국어](Processing-Pipeline-KO)
+
 Every `scan`, `redact`, and `scanAndRedact` call, on every runtime, runs through the same sequence inside the Rust core.
 
 ```mermaid

@@ -1,5 +1,7 @@
 # Benchmarks
 
+🌐 **English** · [한국어](Benchmarks-KO)
+
 [redact-secret-benchmarks](https://github.com/redact-secret/redact-secret-benchmarks) is a separate repository. It runs Redact Secret and other scanners over the same synthetic corpus and records what each one reports.
 
 Its job is **discovery**: finding where behavior is wrong or unproven. It is not a leaderboard and not a release gate.

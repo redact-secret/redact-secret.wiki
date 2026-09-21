@@ -1,5 +1,7 @@
 # Detection model
 
+🌐 **English** · [한국어](Detection-Model-KO)
+
 A detector looks at text and proposes **candidates**: "this range looks like credential type X, with this confidence and this kind of evidence." This page explains what counts as evidence and how confident each kind is.
 
 What the detectors cover is listed in [Supported credentials](Supported-Credentials). This page is about how they decide.

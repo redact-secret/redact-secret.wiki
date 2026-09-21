@@ -1,5 +1,7 @@
 # Offsets and Unicode
 
+🌐 **English** · [한국어](Offsets-and-Unicode-KO)
+
 Every finding reports `start` and `end` into the **original input**. The core works in UTF-8 bytes. Each binding converts to the unit its host language uses to index strings, so slicing works natively.
 
 ## Range units per runtime

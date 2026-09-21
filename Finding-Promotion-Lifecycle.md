@@ -1,5 +1,7 @@
 # Finding promotion lifecycle
 
+🌐 **English** · [한국어](Finding-Promotion-Lifecycle-KO)
+
 When the [benchmarks](Benchmarks) find a defect, it has to cross from one repository into the other without dragging the benchmark corpus along, and without either repo claiming more than it has proved. This lifecycle governs that crossing.
 
 ## Who owns what

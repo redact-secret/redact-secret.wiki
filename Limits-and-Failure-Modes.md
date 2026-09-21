@@ -1,5 +1,7 @@
 # Limits and failure modes
 
+🌐 **English** · [한국어](Limits-and-Failure-Modes-KO)
+
 Redact Secret is built to **fail closed**. When it cannot finish safely, it returns a fixed error and nothing else: no partial text, no truncated findings, and no echo of the input.
 
 ## Whole-input limits

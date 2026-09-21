@@ -1,5 +1,7 @@
 # Redaction and placeholders
 
+🌐 **English** · [한국어](Redaction-and-Placeholders-KO)
+
 Redaction replaces each `redact` and `block` finding with a placeholder in one ordered pass. `warn` and `allow` ranges stay as they were.
 
 ```text

@@ -1,5 +1,7 @@
 # Design principles
 
+🌐 **English** · [한국어](Design-Principles-KO)
+
 These principles decide most design questions before anyone argues about them. When a proposed change conflicts with one, the change needs a decision record, not a workaround. For the formal statements, see [ARCHITECTURE.md](https://github.com/redact-secret/redact-secret/blob/main/ARCHITECTURE.md) and [SECURITY.md](https://github.com/redact-secret/redact-secret/blob/main/SECURITY.md).
 
 ## Deterministic and side-effect free

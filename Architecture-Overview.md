@@ -1,5 +1,7 @@
 # Architecture overview
 
+🌐 **English** · [한국어](Architecture-Overview-KO)
+
 One Rust crate holds all detection, overlap resolution, policy evaluation, redaction, and incremental sanitization. Everything else is a thin surface over it.
 
 ```mermaid

@@ -1,5 +1,7 @@
 # Supported credentials
 
+🌐 **English** · [한국어](Supported-Credentials-KO)
+
 This page explains how to read support claims. The authoritative per-family list is the generated [support matrix](https://github.com/redact-secret/redact-secret/blob/main/docs/support-matrix.md). The figures below come from the matrix pinned in the repository after `0.1.0-beta.5`.
 
 ## Two separate questions

@@ -1,5 +1,7 @@
 # Choosing a policy and profile
 
+🌐 **English** · [한국어](Choosing-a-Policy-and-Profile-KO)
+
 You make two choices when you integrate:
 
 - The **policy** decides what happens to each finding.

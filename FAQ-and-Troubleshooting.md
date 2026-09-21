@@ -1,5 +1,7 @@
 # FAQ and troubleshooting
 
+🌐 **English** · [한국어](FAQ-and-Troubleshooting-KO)
+
 ## Detection
 
 ### Why wasn't my token detected?

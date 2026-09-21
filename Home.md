@@ -1,5 +1,7 @@
 # Redact Secret
 
+🌐 **English** · [한국어](Home-KO)
+
 Redact Secret detects and redacts credentials in text deterministically before that text is logged, stored, indexed, passed to a tool, or placed in model context. One Rust core does the detection, policy, and redaction; JavaScript (Node and WASM), Python, and a CLI are thin bindings over it.
 
 > **Status:** public beta, `0.1.0-beta.5`. This wiki explains the design, scope, and evaluation of the project. Per-language API details live in the core repository's `docs/`.

@@ -1,5 +1,7 @@
 # Getting started
 
+🌐 **English** · [한국어](Getting-Started-KO)
+
 This page takes you from install to a first redaction in each runtime. The per-language guides in the repository cover more detail: [JavaScript](https://github.com/redact-secret/redact-secret/blob/main/docs/guides/javascript.md), [Python](https://github.com/redact-secret/redact-secret/blob/main/docs/guides/python.md), [Rust](https://github.com/redact-secret/redact-secret/blob/main/docs/guides/rust.md), and [CLI](https://github.com/redact-secret/redact-secret/blob/main/docs/guides/cli.md).
 
 All examples use synthetic values. Never test with a real credential.

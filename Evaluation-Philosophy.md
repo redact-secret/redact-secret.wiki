@@ -1,5 +1,7 @@
 # Evaluation philosophy
 
+🌐 **English** · [한국어](Evaluation-Philosophy-KO)
+
 Most secret scanners advertise one accuracy number. Redact Secret deliberately does not. This page explains why, and what the project measures instead.
 
 ## No precision, recall, F1, or overall score

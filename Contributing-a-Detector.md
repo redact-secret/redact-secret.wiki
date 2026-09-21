@@ -1,5 +1,7 @@
 # Contributing a detector
 
+🌐 **English** · [한국어](Contributing-a-Detector-KO)
+
 Adding a credential family is the most common contribution, and the easiest way to lose precision. Recall goes up, and false positives go up faster, unless the detector arrives with the evidence that keeps it honest. This page walks through what a new detector family needs. The authoritative checklist is in [CONTRIBUTION.md](https://github.com/redact-secret/redact-secret/blob/main/CONTRIBUTION.md#new-detector-family-checklist).
 
 Other kinds of change are covered by the same guide: fixing a false positive or false negative, bindings, and packaging. For those, the short version is: a behavior change needs a synthetic [conformance](Conformance-Contract) regression and an explicit false-positive and false-negative tradeoff.

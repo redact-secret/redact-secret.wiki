@@ -1,5 +1,7 @@
 # Evidence tiers and family qualification
 
+🌐 **English** · [한국어](Evidence-Tiers-and-Family-Qualification-KO)
+
 A detector existing is not the same as the project vouching for it. This page explains how much evidence stands behind each claim, and how a credential family earns the `stable` status in the [support matrix](Supported-Credentials).
 
 ## Evidence tiers

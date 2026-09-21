@@ -1,5 +1,7 @@
 # Overlap resolution
 
+🌐 **English** · [한국어](Overlap-Resolution-KO)
+
 Detectors run independently, so several of them often claim the same text. `Authorization: Bearer ghp_…` produces a bearer candidate, a GitHub candidate, and possibly a contextual one. Overlap resolution picks which candidates become findings. Findings never overlap.
 
 ## Ranking keys

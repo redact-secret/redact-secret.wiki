@@ -1,5 +1,7 @@
 # Glossary
 
+🌐 **English** · [한국어](Glossary-KO)
+
 Terms as this project uses them. Where a word has a more general meaning elsewhere, the project-specific sense is given.
 
 ## Detection

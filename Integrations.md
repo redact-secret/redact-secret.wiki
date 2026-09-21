@@ -1,5 +1,7 @@
 # Integrations
 
+🌐 **English** · [한국어](Integrations-KO)
+
 Redact Secret's core does not import any logging, tracing, or AI framework. Integrations live in two places:
 
 - **[redact-secret-adapters](https://github.com/redact-secret/redact-secret-adapters):** installable packages for logging and tracing hosts.

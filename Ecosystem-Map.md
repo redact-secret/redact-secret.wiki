@@ -1,5 +1,7 @@
 # Ecosystem map
 
+🌐 **English** · [한국어](Ecosystem-Map-KO)
+
 Redact Secret spans three repositories. Each one has a clear job, and they connect in specific, one-directional ways.
 
 ```mermaid
