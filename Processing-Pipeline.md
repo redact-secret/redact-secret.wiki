@@ -1,23 +1,88 @@
 # Processing pipeline
 
-> **Draft skeleton.** Content pending.
+Every `scan`, `redact`, and `scanAndRedact` call, on every runtime, runs through the same sequence inside the Rust core.
 
-## Candidate generation
+```text
+UTF-8 input
+    |
+    v
+1. Invisible-character removal into a scan copy
+    |
+    v
+2. Built-in detector registry emits candidates
+    |
+    v
+3. Candidate validation, range translation back to the original input
+    |
+    v
+4. Ranking and overlap resolution
+    |
+    v
+5. Detected findings, ordered by position, with stable IDs
+    |
+    v
+6. Policy evaluation over safe metadata
+    |
+    v
+7. One-pass redaction
+    |
+    v
+Sanitized text + findings without matched values
+```
 
-TODO
+Before step 1, whole-input operations check the [input bound](Limits-and-Failure-Modes). The finding-count bound is checked once findings are known.
 
-## Validation
+## 1. Invisible-character removal
 
-TODO
+Zero-rendering and format code points are removed into a separate scan copy. Examples include zero-width spaces, bidi controls, Unicode Tags, and variation selectors. The original input is untouched.
 
-## Overlap resolution
+Detectors see only the scan copy and cannot tell normalization happened. So `ghp_` with a zero-width space in the middle is still detected. The finding reports `obfuscation: "invisible-characters"`, and its range covers the original text including the hidden characters. See [Detection model](Detection-Model#invisible-character-normalization).
 
-TODO
+## 2. Candidate generation
 
-## Policy
+Each registered detector scans the text independently and emits **candidates**. A candidate is a type, confidence, specificity, and range. It never contains the matched text.
 
-TODO
+Detectors do not coordinate with each other. Overlaps are expected and handled in step 4.
 
-## Redaction
+## 3. Validation
 
-TODO
+The pipeline rejects candidates that are empty, out of bounds, or not on UTF-8 character boundaries. A malformed candidate is a detector bug and fails the call with `INVALID_CANDIDATE`; the pipeline does not silently drop it.
+
+Valid ranges are translated from scan-copy coordinates back to original-input coordinates and checked again. Everything after this step works in original coordinates only.
+
+## 4. Ranking and overlap resolution
+
+When candidates overlap, the pipeline picks the non-overlapping subset with the greatest total evidence weight. Stricter resolved action always wins first, then more specific evidence. Details and examples: [Overlap resolution](Overlap-Resolution).
+
+This step does not consult the caller's policy, so which candidate wins is the same under every policy.
+
+## 5. Detected findings
+
+Surviving candidates are sorted by original position and numbered `finding-1`, `finding-2`, and so on. IDs are stable within one result. They are not persistent identities across different inputs or scans.
+
+## 6. Policy
+
+The policy is called once per finding. It receives only immutable metadata (type, detector, confidence, range, position in the list) and returns `allow`, `warn`, `redact`, or `block`. See [Policy and actions](Policy-and-Actions).
+
+If the policy throws or returns an invalid action, the call fails with a fixed error. There is no partial result.
+
+## 7. Redaction
+
+The redactor walks the findings once, in order. It replaces `redact` and `block` ranges with placeholders and leaves `warn` and `allow` ranges unchanged. See [Redaction and placeholders](Redaction-and-Placeholders).
+
+## What each operation runs
+
+| Operation | Steps | Returns |
+|---|---|---|
+| `scan` | 1–6 | Findings with actions |
+| `redact(input, findings)` | 7 only, on caller-supplied findings | Sanitized text |
+| `scanAndRedact` / `scan_and_redact` | 1–7 | Sanitized text and findings |
+| Incremental session | 1–7 per safe unit as text arrives | Text and findings per `append`/`finalize` |
+
+`redact` with caller-supplied findings trusts those findings. It validates their bounds, ordering, and overlap, but does not rerun detection (see [Trust model](Trust-Model#who-the-library-trusts)).
+
+## Sources
+
+- [ARCHITECTURE.md: Canonical processing pipeline](https://github.com/redact-secret/redact-secret/blob/main/ARCHITECTURE.md#canonical-processing-pipeline)
+- [API concepts and contracts](https://github.com/redact-secret/redact-secret/blob/main/docs/reference/api-contract.md)
+- Source: [`pipeline.rs`](https://github.com/redact-secret/redact-secret/blob/main/crates/secret-scan-core/src/pipeline.rs), [`normalize.rs`](https://github.com/redact-secret/redact-secret/blob/main/crates/secret-scan-core/src/normalize.rs), [`redact.rs`](https://github.com/redact-secret/redact-secret/blob/main/crates/secret-scan-core/src/redact.rs)
