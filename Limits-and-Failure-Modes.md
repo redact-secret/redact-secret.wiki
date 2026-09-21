@@ -39,13 +39,15 @@ A value beyond a budget becomes `[REDACTED:LIMIT_EXCEEDED]` and is never passed 
 
 ## Error codes
 
-Every surface uses the same stable codes. JavaScript throws `SecretScanError` with a `code`. Python raises subclasses of `SecretScanError`, for example `InputLimitExceededError`. Rust returns `SecretScanError` in a `Result`.
+Every surface uses the same stable codes. JavaScript adds a few that come from its loader and stream adapters. JavaScript throws `SecretScanError` with a `code`. Python raises subclasses of `SecretScanError`, for example `InputLimitExceededError`. Rust returns `SecretScanError` in a `Result`.
 
 | Code | Cause |
 |---|---|
+| `NOT_INITIALIZED` | JavaScript only. A call was made before `await initialize()`. |
 | `INITIALIZATION_FAILED` | JavaScript only. No usable artifact could load, or the loaded artifact's version or profile does not match the entry point. |
 | `INVALID_INPUT` | The input is not text |
 | `UNPAIRED_SURROGATE` | JavaScript only. The input contains a lone UTF-16 surrogate. |
+| `INVALID_CHUNK`, `INVALID_UTF8` | JavaScript stream adapters only. A chunk is not bytes, or the byte stream is not valid UTF-8. |
 | `INVALID_OPTIONS` | An options object could not be interpreted |
 | `INVALID_LIMITS` | Limits are zero, inconsistent, or below the minimum buffer |
 | `INPUT_LIMIT_EXCEEDED` | Input is over the byte bound (whole-input or session total) |
