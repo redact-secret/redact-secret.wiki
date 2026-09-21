@@ -59,7 +59,7 @@ That is normal. The session is holding text that might still turn out to be part
 ### Can I add my own detector?
 
 - **Rust:** yes, through the `Detector` trait and `DetectorRegistry`.
-- **JavaScript, Python, and the CLI:** not yet. Custom detector callbacks are deliberately not exposed across the binding boundary. A declarative ruleset is the planned path; its contract is accepted but not implemented.
+- **JavaScript, Python, and the CLI:** not yet. Custom detector callbacks are deliberately not exposed across the binding boundary. A declarative ruleset is the planned path; its contract is accepted and implementation has started, but it is not usable yet.
 
 In the meantime, a custom **policy** can change actions but cannot add detection.
 

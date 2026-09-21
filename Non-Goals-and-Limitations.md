@@ -54,7 +54,7 @@ No findings means no supported pattern matched, under this version and detector 
 - **Client scanning is not enforcement.** Anyone can bypass a client. The server must rescan.
 - **Custom extensions are trusted code.** A custom detector sees plaintext. The library cannot stop a malicious extension from leaking it.
 - **CLI edge cases:** a failed stdin run can leave a partial sanitized prefix on stdout. A single very long line may pass as a file but fail on stdin because of streaming limits.
-- **Pre-release:** every package is `0.1.0` beta. The public API can still change between betas, and no credential family has reached `stable` evidence yet.
+- **Pre-release:** every package is `0.1.0` beta. The public API can still change between betas, and only three credential families have reached `stable` evidence so far. Those three are not yet reflected in the core's pinned matrix (see [Supported credentials](Supported-Credentials#why-stable-is-rare)).
 
 ## Sources
 

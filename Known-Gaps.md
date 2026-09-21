@@ -47,7 +47,7 @@ Each of these has a decision record with explicit conditions for reopening:
 - Decoding encoded input (base64, percent-encoding, escapes)
 - Homoglyph matching, whitespace folding, and Tags-block decoding
 - Vercel Edge runtime support
-- The declarative detector ruleset: the contract is accepted but not implemented
+- The declarative detector ruleset: the contract is accepted and an internal parser has landed, but it is not yet usable by callers
 
 ## Quality and evidence backlogs
 

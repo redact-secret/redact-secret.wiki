@@ -69,11 +69,11 @@ This is the [one-implementation principle](Design-Principles#one-implementation)
 | Custom policy | `Policy` trait | `policy` option | `policy=` | — |
 | Custom placeholder formatter | `PlaceholderFormatter` trait | `placeholderFormatter` option | `formatter=` | — |
 | Custom detector | `Detector` trait + `DetectorRegistry` | — | — | — |
-| Declarative ruleset | Contract accepted, not implemented | same | same | same |
+| Declarative ruleset | In progress, not yet usable | same | same | same |
 
 Custom detector callbacks are deliberately not offered across the FFI boundary. They would hand plaintext to host code for every candidate and would let detection behavior diverge per language.
 
-The accepted path for non-Rust extension is a **declarative ruleset**: data that the core parses and matches with its own linear-time pattern engine, with capped cost. Its contract is accepted, but it has not shipped. See [Define a declarative detector ruleset contract](https://github.com/redact-secret/redact-secret/blob/main/docs/decisions/2026-09-19-define-declarative-detector-ruleset-contract.md).
+The accepted path for non-Rust extension is a **declarative ruleset**: data that the core parses and matches with its own linear-time pattern engine, with capped cost. Its contract is accepted. The first slice, an internal parser, is on `main` (#556). Nothing uses it yet, and it is not exposed to callers. Building detectors from a parsed ruleset is tracked in #495. See [Define a declarative detector ruleset contract](https://github.com/redact-secret/redact-secret/blob/main/docs/decisions/2026-09-19-define-declarative-detector-ruleset-contract.md).
 
 All extensions are trusted in-process code, not a sandbox (see [Trust model](Trust-Model#who-the-library-trusts)).
 

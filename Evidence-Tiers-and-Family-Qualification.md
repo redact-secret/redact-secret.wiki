@@ -51,7 +51,7 @@ A pure function (`classifyFamilySupport`) turns each family's evidence into a st
 
 Tier alone never grants `stable`: a T1 family with zero twin pairs is `provisional`. The floors live in reviewable data (`status-criteria.json`), and each carries its own rationale. Changing a number there is the only way a status moves.
 
-Today no family is stable. See [Supported credentials](Supported-Credentials#why-nothing-is-stable-yet) for the most common gaps.
+The matrix pinned after beta.5 has no stable family. The benchmarks repository's own classification reached its first three on 2026-09-21: AWS access key IDs, JWT, and PEM private keys. See [Supported credentials](Supported-Credentials#why-stable-is-rare).
 
 ## The evaluation methods behind the evidence
 

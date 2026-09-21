@@ -15,22 +15,24 @@ A detector can exist while its family is still `provisional` or `pending`. One d
 
 | Status | Count | Meaning |
 |---|---|---|
-| `stable` | 0 | Provider-documented (T1) contract, at least 5 negative twin pairs and 5 benign controls with zero failures, and no unresolved metamorphic, mutation, or peer-scanner disagreement. You can rely on both detection and precision. |
+| `stable` | 0 in the pinned matrix (see below) | Provider-documented (T1) contract, at least 5 negative twin pairs and 5 benign controls with zero failures, and no unresolved metamorphic, mutation, or peer-scanner disagreement. You can rely on both detection and precision. |
 | `provisional` | 53 | A detector exists and is useful, but at least one stable floor is not met. Often the contract is tool-corroborated (T2) or project policy (T3) rather than provider-documented. This is a distinct state, not "almost stable", and it can last indefinitely if a provider never documents its format. |
 | `pending` | 2 | No positive fixture has cleared review (T0). Do not rely on detection, or on its absence. Currently Supabase project secret key and Vercel access token. |
 | `unsupported` | 17 | Deliberately not detected. Each family has a stated reason. |
 
 The matrix covers 31 providers and 72 families. The evidence tiers and floors are explained in [Evidence tiers and family qualification](Evidence-Tiers-and-Family-Qualification).
 
-### Why nothing is `stable` yet
+### Why `stable` is rare
 
-`stable` is deliberately expensive. Every family currently misses at least one floor. The most common misses are:
+`stable` is deliberately expensive. In the matrix pinned after beta.5, every family misses at least one floor. The most common misses are:
 
 - too few twin pairs or benign controls (fewer than 5)
 - no provider-documented contract
 - unresolved mutation findings nobody has reviewed yet
 
-Zero stable families is an honest description of the evidence, not a statement that detection is broken. Each row in the matrix lists exactly which floors that family misses.
+A family is not stable until its evidence proves it, so zero stable families does not mean detection is broken. Each row in the matrix lists exactly which floors that family misses.
+
+**The first stable families.** On 2026-09-21 the benchmarks repository added the missing fixtures and triaged a backlog of 31 peer-scanner disagreements. Its own classification now reports three families as `stable`: **AWS access key IDs**, **JWT**, and **PEM private keys**. (PyPI was targeted too but did not qualify.) The core repository's pinned matrix will show them once it is refreshed from the benchmarks repo. See [Produce the first stable families](https://github.com/redact-secret/redact-secret-benchmarks/blob/main/docs/decisions/2026-09-21-produce-first-four-stable-families.md).
 
 ## What the detectors cover
 
