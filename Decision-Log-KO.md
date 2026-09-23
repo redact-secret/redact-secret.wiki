@@ -39,7 +39,7 @@ Redact Secret의 주요 선택은 채팅 스레드나 이슈 댓글이 아니라
 | 2026-09-19 | [Normalize invisible characters before detection](https://github.com/redact-secret/redact-secret/blob/main/docs/decisions/2026-09-19-normalize-invisible-characters-before-detection.md) |
 | 2026-09-19 | [Resolve overlap precedence by resolved-action severity](https://github.com/redact-secret/redact-secret/blob/main/docs/decisions/2026-09-19-resolve-overlap-precedence-by-resolved-action-severity.md) |
 | 2026-09-19 | [Select optimal disjoint candidates by total evidence weight](https://github.com/redact-secret/redact-secret/blob/main/docs/decisions/2026-09-19-select-optimal-disjoint-candidates-by-total-evidence-weight.md) |
-| 2026-09-20 | [connection-string and jwt need no incremental retention hint of their own](https://github.com/redact-secret/redact-secret/blob/main/docs/decisions/2026-09-20-connection-string-and-jwt-need-no-retention-hint.md) |
+| 2026-09-20 | [connection-string and jwt need no incremental retention hint of their own](https://github.com/redact-secret/redact-secret/blob/main/docs/decisions/2026-09-15-exclude-fully-delimited-template-references.md) |
 | 2026-09-20 | [Defer encoded-input decoding out of scope, with reasoning](https://github.com/redact-secret/redact-secret/blob/main/docs/decisions/2026-09-20-defer-encoded-input-decoding.md) |
 
 ### 정밀도 제외 규칙과 맥락 규칙 (14)
@@ -48,20 +48,20 @@ Redact Secret의 주요 선택은 채팅 스레드나 이슈 댓글이 아니라
 
 | 날짜 | 결정 |
 |---|---|
-| 2026-09-15 | [Match placeholder words on token boundaries, not exact-string equality](https://github.com/redact-secret/redact-secret/blob/main/docs/decisions/2026-09-15-match-placeholder-words-on-token-boundaries.md) |
-| 2026-09-15 | [A contextual assignment's value never crosses a line terminator](https://github.com/redact-secret/redact-secret/blob/main/docs/decisions/2026-09-15-contextual-assignment-stops-at-the-line.md) |
+| 2026-09-15 | [Match placeholder words on token boundaries, not exact-string equality](https://github.com/redact-secret/redact-secret/blob/main/docs/decisions/2026-09-15-exclude-fully-delimited-template-references.md) |
+| 2026-09-15 | [A contextual assignment's value never crosses a line terminator](https://github.com/redact-secret/redact-secret/blob/main/docs/decisions/2026-09-15-exclude-fully-delimited-template-references.md) |
 | 2026-09-15 | [Exclude a value fully delimited by `{{` and `}}` as a template reference](https://github.com/redact-secret/redact-secret/blob/main/docs/decisions/2026-09-15-exclude-fully-delimited-template-references.md) |
-| 2026-09-16 | [Exclude unquoted source-code expressions from generic-token's contextual values](https://github.com/redact-secret/redact-secret/blob/main/docs/decisions/2026-09-16-exclude-unquoted-source-code-expressions-as-contextual-values.md) |
-| 2026-09-16 | [Exclude secret-manager reference strings resolved at runtime](https://github.com/redact-secret/redact-secret/blob/main/docs/decisions/2026-09-16-exclude-secret-manager-references.md) |
-| 2026-09-16 | [Exclude interpolation and command-substitution references beyond `${...}`, `$name`, and `{{...}}`](https://github.com/redact-secret/redact-secret/blob/main/docs/decisions/2026-09-16-exclude-interpolation-command-substitution-references.md) |
-| 2026-09-16 | [Exclude cmd-style Windows environment references (`%VAR%`) and SQL named bind parameters (`:identifier`)](https://github.com/redact-secret/redact-secret/blob/main/docs/decisions/2026-09-16-exclude-windows-env-and-sql-bind-parameter-references.md) |
-| 2026-09-16 | [Bound the Azure Key Vault SecretUri reference by host shape, not domain identity](https://github.com/redact-secret/redact-secret/blob/main/docs/decisions/2026-09-16-bound-azure-keyvault-secreturi-host-by-shape.md) |
-| 2026-09-16 | [Detect a nested contextual assignment with no separator inside an enclosing quote](https://github.com/redact-secret/redact-secret/blob/main/docs/decisions/2026-09-16-detect-nested-assignments-with-no-separator-inside-a-quote.md) |
-| 2026-09-20 | [Exclude closed-call source-code expressions from generic-token's contextual values](https://github.com/redact-secret/redact-secret/blob/main/docs/decisions/2026-09-20-exclude-closed-call-code-expressions-as-contextual-values.md) |
-| 2026-09-20 | [Share generic-token's interpolation and environment-reference exclusions with connection-string's password check](https://github.com/redact-secret/redact-secret/blob/main/docs/decisions/2026-09-20-share-non-secret-reference-exclusions-with-connection-string.md) |
-| 2026-09-20 | [Scope a payload-trusting exclusion for the legacy Supabase anon JWT to iss+role together](https://github.com/redact-secret/redact-secret/blob/main/docs/decisions/2026-09-20-scope-supabase-legacy-anon-jwt-exclusion.md) |
+| 2026-09-16 | [Exclude unquoted source-code expressions from generic-token's contextual values](https://github.com/redact-secret/redact-secret/blob/main/docs/decisions/2026-09-15-exclude-fully-delimited-template-references.md) |
+| 2026-09-16 | [Exclude secret-manager reference strings resolved at runtime](https://github.com/redact-secret/redact-secret/blob/main/docs/decisions/2026-09-15-exclude-fully-delimited-template-references.md) |
+| 2026-09-16 | [Exclude interpolation and command-substitution references beyond `${...}`, `$name`, and `{{...}}`](https://github.com/redact-secret/redact-secret/blob/main/docs/decisions/2026-09-15-exclude-fully-delimited-template-references.md) |
+| 2026-09-16 | [Exclude cmd-style Windows environment references (`%VAR%`) and SQL named bind parameters (`:identifier`)](https://github.com/redact-secret/redact-secret/blob/main/docs/decisions/2026-09-15-exclude-fully-delimited-template-references.md) |
+| 2026-09-16 | [Bound the Azure Key Vault SecretUri reference by host shape, not domain identity](https://github.com/redact-secret/redact-secret/blob/main/docs/decisions/2026-09-15-exclude-fully-delimited-template-references.md) |
+| 2026-09-16 | [Detect a nested contextual assignment with no separator inside an enclosing quote](https://github.com/redact-secret/redact-secret/blob/main/docs/decisions/2026-09-15-exclude-fully-delimited-template-references.md) |
+| 2026-09-20 | [Exclude closed-call source-code expressions from generic-token's contextual values](https://github.com/redact-secret/redact-secret/blob/main/docs/decisions/2026-09-15-exclude-fully-delimited-template-references.md) |
+| 2026-09-20 | [Share generic-token's interpolation and environment-reference exclusions with connection-string's password check](https://github.com/redact-secret/redact-secret/blob/main/docs/decisions/2026-09-15-exclude-fully-delimited-template-references.md) |
+| 2026-09-20 | [Scope a payload-trusting exclusion for the legacy Supabase anon JWT to iss+role together](https://github.com/redact-secret/redact-secret/blob/main/docs/decisions/2026-09-17-freeze-precision-contracts-for-seven-provider-families.md) |
 | 2026-09-20 | [Warn unconditionally on high-signal contextual-name assignments despite prose false positives](https://github.com/redact-secret/redact-secret/blob/main/docs/decisions/2026-09-20-warn-unconditionally-on-high-signal-contextual-names.md) |
-| 2026-09-20 | [Exclude repeated-character filler and whole-value placeholder vocabulary from bearer-token](https://github.com/redact-secret/redact-secret/blob/main/docs/decisions/2026-09-20-exclude-filler-and-placeholder-bearer-values.md) |
+| 2026-09-20 | [Exclude repeated-character filler and whole-value placeholder vocabulary from bearer-token](https://github.com/redact-secret/redact-secret/blob/main/docs/decisions/2026-09-15-exclude-fully-delimited-template-references.md) |
 
 ### 공급자 문법과 자격 증명 계열 (24)
 
@@ -69,30 +69,30 @@ Redact Secret의 주요 선택은 채팅 스레드나 이슈 댓글이 아니라
 
 | 날짜 | 결정 |
 |---|---|
-| 2026-09-16 | [Freeze the Microsoft Entra application client-secret grammar as an unprefixed digit-Q-tilde marker](https://github.com/redact-secret/redact-secret/blob/main/docs/decisions/2026-09-16-freeze-microsoft-entra-client-secret-grammar.md) |
-| 2026-09-16 | [Freeze the Azure DevOps personal access token grammar as the documented 84-byte AZDO-signature shape](https://github.com/redact-secret/redact-secret/blob/main/docs/decisions/2026-09-16-freeze-azure-devops-pat-grammar.md) |
-| 2026-09-16 | [Freeze the Notion integration token grammar as two exact-length prefixed shapes](https://github.com/redact-secret/redact-secret/blob/main/docs/decisions/2026-09-16-freeze-notion-integration-token-grammar.md) |
-| 2026-09-16 | [Freeze the Atlassian Cloud API token grammar as a minimum-length ATAT-prefixed body](https://github.com/redact-secret/redact-secret/blob/main/docs/decisions/2026-09-16-freeze-atlassian-api-token-grammar.md) |
-| 2026-09-16 | [Freeze the Twilio Auth Token and API Key Secret grammar as context-gated 32-byte values](https://github.com/redact-secret/redact-secret/blob/main/docs/decisions/2026-09-16-freeze-twilio-auth-token-api-key-secret-grammar.md) |
-| 2026-09-16 | [Freeze the Telegram Bot API token grammar as a minimum-length digit-colon-secret shape](https://github.com/redact-secret/redact-secret/blob/main/docs/decisions/2026-09-16-freeze-telegram-bot-api-token-grammar.md) |
-| 2026-09-16 | [Freeze the Discord bot token grammar as a three-segment digit-decoding snowflake token](https://github.com/redact-secret/redact-secret/blob/main/docs/decisions/2026-09-16-freeze-discord-bot-token-grammar.md) |
-| 2026-09-16 | [Freeze the New Relic User API Key and License Key grammar as an exact-length prefixed shape and a keyword-gated bare hex shape](https://github.com/redact-secret/redact-secret/blob/main/docs/decisions/2026-09-16-freeze-new-relic-user-api-key-license-key-grammar.md) |
-| 2026-09-16 | [Freeze the Sentry user and organization auth token grammar as two unambiguous prefixed shapes](https://github.com/redact-secret/redact-secret/blob/main/docs/decisions/2026-09-16-freeze-sentry-user-and-organization-auth-token-grammar.md) |
-| 2026-09-16 | [Freeze the Grafana service account and Cloud access policy token grammar, and exclude the legacy API key](https://github.com/redact-secret/redact-secret/blob/main/docs/decisions/2026-09-16-freeze-grafana-service-account-and-cloud-access-policy-token-grammar.md) |
-| 2026-09-16 | [Freeze the Datadog API Key and Application Key grammar as marker-gated lowercase-hex values](https://github.com/redact-secret/redact-secret/blob/main/docs/decisions/2026-09-16-freeze-datadog-api-application-key-grammar.md) |
-| 2026-09-17 | [Freeze the Docker Hub access token grammar as two separately-sized exact-length prefixed shapes](https://github.com/redact-secret/redact-secret/blob/main/docs/decisions/2026-09-17-freeze-docker-pat-oat-exact-length-grammar.md) |
+| 2026-09-16 | [Freeze the Microsoft Entra application client-secret grammar as an unprefixed digit-Q-tilde marker](https://github.com/redact-secret/redact-secret/blob/main/docs/decisions/2026-09-17-freeze-precision-contracts-for-seven-provider-families.md) |
+| 2026-09-16 | [Freeze the Azure DevOps personal access token grammar as the documented 84-byte AZDO-signature shape](https://github.com/redact-secret/redact-secret/blob/main/docs/decisions/2026-09-17-freeze-precision-contracts-for-seven-provider-families.md) |
+| 2026-09-16 | [Freeze the Notion integration token grammar as two exact-length prefixed shapes](https://github.com/redact-secret/redact-secret/blob/main/docs/decisions/2026-09-17-freeze-precision-contracts-for-seven-provider-families.md) |
+| 2026-09-16 | [Freeze the Atlassian Cloud API token grammar as a minimum-length ATAT-prefixed body](https://github.com/redact-secret/redact-secret/blob/main/docs/decisions/2026-09-17-freeze-precision-contracts-for-seven-provider-families.md) |
+| 2026-09-16 | [Freeze the Twilio Auth Token and API Key Secret grammar as context-gated 32-byte values](https://github.com/redact-secret/redact-secret/blob/main/docs/decisions/2026-09-17-freeze-precision-contracts-for-seven-provider-families.md) |
+| 2026-09-16 | [Freeze the Telegram Bot API token grammar as a minimum-length digit-colon-secret shape](https://github.com/redact-secret/redact-secret/blob/main/docs/decisions/2026-09-17-freeze-precision-contracts-for-seven-provider-families.md) |
+| 2026-09-16 | [Freeze the Discord bot token grammar as a three-segment digit-decoding snowflake token](https://github.com/redact-secret/redact-secret/blob/main/docs/decisions/2026-09-17-freeze-precision-contracts-for-seven-provider-families.md) |
+| 2026-09-16 | [Freeze the New Relic User API Key and License Key grammar as an exact-length prefixed shape and a keyword-gated bare hex shape](https://github.com/redact-secret/redact-secret/blob/main/docs/decisions/2026-09-17-freeze-precision-contracts-for-seven-provider-families.md) |
+| 2026-09-16 | [Freeze the Sentry user and organization auth token grammar as two unambiguous prefixed shapes](https://github.com/redact-secret/redact-secret/blob/main/docs/decisions/2026-09-17-freeze-precision-contracts-for-seven-provider-families.md) |
+| 2026-09-16 | [Freeze the Grafana service account and Cloud access policy token grammar, and exclude the legacy API key](https://github.com/redact-secret/redact-secret/blob/main/docs/decisions/2026-09-17-freeze-precision-contracts-for-seven-provider-families.md) |
+| 2026-09-16 | [Freeze the Datadog API Key and Application Key grammar as marker-gated lowercase-hex values](https://github.com/redact-secret/redact-secret/blob/main/docs/decisions/2026-09-17-freeze-precision-contracts-for-seven-provider-families.md) |
+| 2026-09-17 | [Freeze the Docker Hub access token grammar as two separately-sized exact-length prefixed shapes](https://github.com/redact-secret/redact-secret/blob/main/docs/decisions/2026-09-17-freeze-precision-contracts-for-seven-provider-families.md) |
 | 2026-09-17 | [Freeze reviewed precision contracts for seven provider families and refine their default rules in place](https://github.com/redact-secret/redact-secret/blob/main/docs/decisions/2026-09-17-freeze-precision-contracts-for-seven-provider-families.md) |
-| 2026-09-17 | [Freeze the OpenAI API key grammar as a marker-gated shape with exact segment lengths](https://github.com/redact-secret/redact-secret/blob/main/docs/decisions/2026-09-17-freeze-openai-api-key-grammar.md) |
-| 2026-09-17 | [Freeze the Slack bot token grammar as a three-section dash-separated shape](https://github.com/redact-secret/redact-secret/blob/main/docs/decisions/2026-09-17-freeze-slack-bot-token-segment-grammar.md) |
-| 2026-09-20 | [Add Firebase FCM legacy server key detection, and discriminate the public Web SDK client config from google-api-key](https://github.com/redact-secret/redact-secret/blob/main/docs/decisions/2026-09-20-add-firebase-server-key-detection-and-client-config-discrimination.md) |
-| 2026-09-20 | [Adopt the Cloudflare account-token prefix under the frozen cfut_ contract](https://github.com/redact-secret/redact-secret/blob/main/docs/decisions/2026-09-20-adopt-cloudflare-account-token-prefix.md) |
-| 2026-09-20 | [Adopt the Hugging Face organization-token prefix under hf_'s frozen body grammar, re-tiered to T2](https://github.com/redact-secret/redact-secret/blob/main/docs/decisions/2026-09-20-adopt-huggingface-organization-token-prefix.md) |
-| 2026-09-20 | [Complete the Slack credential family by freezing the user-token grammar and the rotation family's version section](https://github.com/redact-secret/redact-secret/blob/main/docs/decisions/2026-09-20-freeze-slack-user-and-rotation-token-grammar.md) |
-| 2026-09-20 | [Separate the Supabase management-token credential class from the secret-key class, and keep each class's evidence independent](https://github.com/redact-secret/redact-secret/blob/main/docs/decisions/2026-09-20-scope-supabase-management-token-and-secret-key-independence.md) |
+| 2026-09-17 | [Freeze the OpenAI API key grammar as a marker-gated shape with exact segment lengths](https://github.com/redact-secret/redact-secret/blob/main/docs/decisions/2026-09-17-freeze-precision-contracts-for-seven-provider-families.md) |
+| 2026-09-17 | [Freeze the Slack bot token grammar as a three-section dash-separated shape](https://github.com/redact-secret/redact-secret/blob/main/docs/decisions/2026-09-17-freeze-precision-contracts-for-seven-provider-families.md) |
+| 2026-09-20 | [Add Firebase FCM legacy server key detection, and discriminate the public Web SDK client config from google-api-key](https://github.com/redact-secret/redact-secret/blob/main/docs/decisions/2026-09-17-freeze-precision-contracts-for-seven-provider-families.md) |
+| 2026-09-20 | [Adopt the Cloudflare account-token prefix under the frozen cfut_ contract](https://github.com/redact-secret/redact-secret/blob/main/docs/decisions/2026-09-17-freeze-precision-contracts-for-seven-provider-families.md) |
+| 2026-09-20 | [Adopt the Hugging Face organization-token prefix under hf_'s frozen body grammar, re-tiered to T2](https://github.com/redact-secret/redact-secret/blob/main/docs/decisions/2026-09-17-freeze-precision-contracts-for-seven-provider-families.md) |
+| 2026-09-20 | [Complete the Slack credential family by freezing the user-token grammar and the rotation family's version section](https://github.com/redact-secret/redact-secret/blob/main/docs/decisions/2026-09-17-freeze-precision-contracts-for-seven-provider-families.md) |
+| 2026-09-20 | [Separate the Supabase management-token credential class from the secret-key class, and keep each class's evidence independent](https://github.com/redact-secret/redact-secret/blob/main/docs/decisions/2026-09-17-freeze-precision-contracts-for-seven-provider-families.md) |
 | 2026-09-20 | [Map GitHub's six token families onto six independent finding types under one detector](https://github.com/redact-secret/redact-secret/blob/main/docs/decisions/2026-09-20-map-github-token-families-onto-independent-finding-types.md) |
-| 2026-09-20 | [Inventory the GitLab token-prefix table and contract the two undeclared prefixes](https://github.com/redact-secret/redact-secret/blob/main/docs/decisions/2026-09-20-inventory-gitlab-token-families.md) |
-| 2026-09-21 | [Add Terraform Cloud/Enterprise API token detection](https://github.com/redact-secret/redact-secret/blob/main/docs/decisions/2026-09-21-add-terraform-cloud-enterprise-token-detection.md) |
-| 2026-09-21 | [Freeze the Pulumi access token grammar as a documented-prefix, tool-corroborated exact-length hex shape](https://github.com/redact-secret/redact-secret/blob/main/docs/decisions/2026-09-21-freeze-pulumi-access-token-grammar.md) |
+| 2026-09-20 | [Inventory the GitLab token-prefix table and contract the two undeclared prefixes](https://github.com/redact-secret/redact-secret/blob/main/docs/decisions/2026-09-17-freeze-precision-contracts-for-seven-provider-families.md) |
+| 2026-09-21 | [Add Terraform Cloud/Enterprise API token detection](https://github.com/redact-secret/redact-secret/blob/main/docs/decisions/2026-09-17-freeze-precision-contracts-for-seven-provider-families.md) |
+| 2026-09-21 | [Freeze the Pulumi access token grammar as a documented-prefix, tool-corroborated exact-length hex shape](https://github.com/redact-secret/redact-secret/blob/main/docs/decisions/2026-09-17-freeze-precision-contracts-for-seven-provider-families.md) |
 
 ### 런타임, 패키징, 릴리스 (5)
 
@@ -102,7 +102,7 @@ Redact Secret의 주요 선택은 채팅 스레드나 이슈 댓글이 아니라
 |---|---|
 | 2026-09-09 | [Release bindings in lockstep](https://github.com/redact-secret/redact-secret/blob/main/docs/decisions/2026-09-09-release-bindings-in-lockstep.md) |
 | 2026-09-10 | [Ship the first release's full artifact set](https://github.com/redact-secret/redact-secret/blob/main/docs/decisions/2026-09-10-ship-first-release-artifact-set.md) |
-| 2026-09-19 | [Publish the musl Node addon packages](https://github.com/redact-secret/redact-secret/blob/main/docs/decisions/2026-09-19-publish-musl-node-addon-packages.md) |
+| 2026-09-19 | [Publish the musl Node addon packages](https://github.com/redact-secret/redact-secret/blob/main/docs/decisions/2026-09-10-ship-first-release-artifact-set.md) |
 | 2026-09-19 | [Add a Node WebAssembly fallback when the native addon is unusable](https://github.com/redact-secret/redact-secret/blob/main/docs/decisions/2026-09-19-add-node-webassembly-fallback.md) |
 | 2026-09-19 | [Verify @redact-secret/core on Cloudflare Workers and Vercel Edge](https://github.com/redact-secret/redact-secret/blob/main/docs/decisions/2026-09-19-verify-edge-runtimes.md) |
 
@@ -114,13 +114,13 @@ Redact Secret의 주요 선택은 채팅 스레드나 이슈 댓글이 아니라
 |---|---|
 | 2026-09-09 | [Govern cross-language conformance](https://github.com/redact-secret/redact-secret/blob/main/docs/decisions/2026-09-09-govern-cross-language-conformance.md) |
 | 2026-09-10 | [Pin OpenGrep and establish a reviewed SAST baseline](https://github.com/redact-secret/redact-secret/blob/main/docs/decisions/2026-09-10-pin-opengrep-and-establish-a-reviewed-sast-baseline.md) |
-| 2026-09-10 | [Enforce OpenGrep in CI as a required, SARIF-integrated gate](https://github.com/redact-secret/redact-secret/blob/main/docs/decisions/2026-09-10-enforce-opengrep-in-ci-as-a-required-gate.md) |
+| 2026-09-10 | [Enforce OpenGrep in CI as a required, SARIF-integrated gate](https://github.com/redact-secret/redact-secret/blob/main/docs/decisions/2026-09-10-pin-opengrep-and-establish-a-reviewed-sast-baseline.md) |
 | 2026-09-12 | [Define the cross-language evaluation protocol](https://github.com/redact-secret/redact-secret/blob/main/docs/decisions/2026-09-12-define-cross-language-evaluation-protocol.md) |
 | 2026-09-12 | [Measure JavaScript performance externally](https://github.com/redact-secret/redact-secret/blob/main/docs/decisions/2026-09-12-measure-javascript-performance-externally.md) |
 | 2026-09-18 | [Govern benchmark-originated product regressions](https://github.com/redact-secret/redact-secret/blob/main/docs/decisions/2026-09-18-govern-benchmark-regression-promotion.md) |
 | 2026-09-18 | [Gate beta.5 on precision gains and positive preservation](https://github.com/redact-secret/redact-secret/blob/main/docs/decisions/2026-09-18-gate-beta5-on-precision-gains-and-positive-preservation.md) |
 | 2026-09-18 | [Resolve real-looking twin fixtures as unmistakably synthetic](https://github.com/redact-secret/redact-secret/blob/main/docs/decisions/2026-09-18-resolve-real-looking-twin-fixtures-as-unmistakably-synthetic.md) |
-| 2026-09-21 | [Project the generated support matrix into docs and release notes via a pinned copy](https://github.com/redact-secret/redact-secret/blob/main/docs/decisions/2026-09-21-project-the-support-matrix-into-docs-and-release-notes.md) |
+| 2026-09-21 | [Project the generated support matrix into docs and release notes via a pinned copy](https://github.com/redact-secret/redact-secret/blob/main/docs/decisions/2026-09-21-gate-releases-on-support-matrix-drift.md) |
 | 2026-09-21 | [Gate release qualification on support-matrix drift, with recorded acknowledgement to override](https://github.com/redact-secret/redact-secret/blob/main/docs/decisions/2026-09-21-gate-releases-on-support-matrix-drift.md) |
 
 ## 벤치마크 저장소 (기록 8건)

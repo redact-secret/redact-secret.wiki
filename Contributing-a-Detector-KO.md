@@ -53,7 +53,7 @@ flowchart LR
 
 ## 코어 저장소에서
 
-1. **문법 고정 결정 기록을 작성합니다.** [Pulumi](https://github.com/redact-secret/redact-secret/blob/main/docs/decisions/2026-09-21-freeze-pulumi-access-token-grammar.md)(접두사 T1, 본문 T2)나 [Docker](https://github.com/redact-secret/redact-secret/blob/main/docs/decisions/2026-09-17-freeze-docker-pat-oat-exact-length-grammar.md)처럼 기존 기록을 템플릿으로 사용하십시오. 다음을 기록합니다.
+1. **문법 고정 결정 기록을 작성합니다.** [Pulumi](https://github.com/redact-secret/redact-secret/blob/main/docs/decisions/2026-09-17-freeze-precision-contracts-for-seven-provider-families.md)(접두사 T1, 본문 T2)나 [Docker](https://github.com/redact-secret/redact-secret/blob/main/docs/decisions/2026-09-17-freeze-precision-contracts-for-seven-provider-families.md)처럼 기존 기록을 템플릿으로 사용하십시오. 다음을 기록합니다.
    - 정확한 접두사, 문자 집합, 길이와 그 출처 및 관찰 날짜
    - 잘못된 대소문자나 레거시 형식처럼 의도적으로 범위에서 제외한 것
    - 오탐과 미탐 사이의 트레이드오프
@@ -96,4 +96,4 @@ flowchart LR
 
 - [CONTRIBUTION.md](https://github.com/redact-secret/redact-secret/blob/main/CONTRIBUTION.md), [CONVENTIONS.md](https://github.com/redact-secret/redact-secret/blob/main/CONVENTIONS.md), [합성 회귀 규약](https://github.com/redact-secret/redact-secret/blob/main/conventions/synthetic-secret-regressions.md)
 - [근거 요구 사항](https://github.com/redact-secret/redact-secret/blob/main/docs/coverage/evidence-requirements.md), [탐지기 목록](https://github.com/redact-secret/redact-secret/blob/main/docs/coverage/detector-inventory.json)
-- 벤치마크: [지원 상태 기준](https://github.com/redact-secret/redact-secret-benchmarks/blob/main/docs/support-status.md), [분류 체계](https://github.com/redact-secret/redact-secret-benchmarks/blob/main/docs/taxonomy.md)
+- 벤치마크: [지원 상태 기준](https://github.com/redact-secret/redact-secret-benchmarks/blob/main/docs/specs/support-status.md), [분류 체계](https://github.com/redact-secret/redact-secret-benchmarks/blob/main/docs/specs/taxonomy.md)

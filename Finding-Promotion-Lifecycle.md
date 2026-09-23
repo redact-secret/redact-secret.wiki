@@ -104,5 +104,5 @@ The `promote-finding` skill in the benchmarks repository drives a record through
 
 - [Govern benchmark promotion](https://github.com/redact-secret/redact-secret-benchmarks/blob/main/docs/decisions/2026-09-18-govern-benchmark-promotion.md) (benchmarks decision)
 - [Govern benchmark regression promotion](https://github.com/redact-secret/redact-secret/blob/main/docs/decisions/2026-09-18-govern-benchmark-regression-promotion.md) (product decision)
-- [Candidate evaluation](https://github.com/redact-secret/redact-secret-benchmarks/blob/main/docs/candidate-evaluation.md)
+- [Candidate evaluation](https://github.com/redact-secret/redact-secret-benchmarks/blob/main/docs/specs/candidate-evaluation.md)
 - [conformance/README.md: Benchmark-originated regressions](https://github.com/redact-secret/redact-secret/blob/main/conformance/README.md#benchmark-originated-regressions)

@@ -77,4 +77,4 @@
 - [README: 탐지 범위, 선택형 탐지기 프로파일](https://github.com/redact-secret/redact-secret/blob/main/README.md#detection-coverage)
 - [탐지 레퍼런스](https://github.com/redact-secret/redact-secret/blob/main/docs/reference/detection.md)
 - [근거 요구 사항](https://github.com/redact-secret/redact-secret/blob/main/docs/coverage/evidence-requirements.md)
-- 벤치마크: [지원 상태 기준](https://github.com/redact-secret/redact-secret-benchmarks/blob/main/docs/support-status.md)
+- 벤치마크: [지원 상태 기준](https://github.com/redact-secret/redact-secret-benchmarks/blob/main/docs/specs/support-status.md)

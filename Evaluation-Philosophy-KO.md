@@ -88,6 +88,6 @@ flowchart TB
 
 ## 출처
 
-- 벤치마크: [README](https://github.com/redact-secret/redact-secret-benchmarks/blob/main/README.md), [측정 프로토콜 v4](https://github.com/redact-secret/redact-secret-benchmarks/blob/main/docs/measurement-v4.md)
+- 벤치마크: [README](https://github.com/redact-secret/redact-secret-benchmarks/blob/main/README.md), [측정 프로토콜 v4](https://github.com/redact-secret/redact-secret-benchmarks/blob/main/docs/specs/measurement-v4.md)
 - 코어: [탐지 신뢰성](https://github.com/redact-secret/redact-secret/blob/main/docs/reference/detection-reliability.md), [assessment/README.md](https://github.com/redact-secret/redact-secret/blob/main/assessment/README.md)
 - 결정 기록: [Define the cross-language evaluation protocol](https://github.com/redact-secret/redact-secret/blob/main/docs/decisions/2026-09-12-define-cross-language-evaluation-protocol.md), [Adopt measurement protocol v4](https://github.com/redact-secret/redact-secret-benchmarks/blob/main/docs/decisions/2026-09-17-adopt-measurement-protocol-v4.md)

@@ -77,4 +77,4 @@ Until the evidence is re-pinned, treat these as "detector present, support uncla
 - [README: Detection coverage, Opt-in detector profiles](https://github.com/redact-secret/redact-secret/blob/main/README.md#detection-coverage)
 - [Detection reference](https://github.com/redact-secret/redact-secret/blob/main/docs/reference/detection.md)
 - [Evidence requirements](https://github.com/redact-secret/redact-secret/blob/main/docs/coverage/evidence-requirements.md)
-- Benchmarks: [support status criteria](https://github.com/redact-secret/redact-secret-benchmarks/blob/main/docs/support-status.md)
+- Benchmarks: [support status criteria](https://github.com/redact-secret/redact-secret-benchmarks/blob/main/docs/specs/support-status.md)

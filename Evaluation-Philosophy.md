@@ -88,6 +88,6 @@ The split also keeps the AGPL-licensed TruffleHog binary well away from the prod
 
 ## Sources
 
-- Benchmarks: [README](https://github.com/redact-secret/redact-secret-benchmarks/blob/main/README.md), [Measurement protocol v4](https://github.com/redact-secret/redact-secret-benchmarks/blob/main/docs/measurement-v4.md)
+- Benchmarks: [README](https://github.com/redact-secret/redact-secret-benchmarks/blob/main/README.md), [Measurement protocol v4](https://github.com/redact-secret/redact-secret-benchmarks/blob/main/docs/specs/measurement-v4.md)
 - Core: [Detection reliability](https://github.com/redact-secret/redact-secret/blob/main/docs/reference/detection-reliability.md), [assessment/README.md](https://github.com/redact-secret/redact-secret/blob/main/assessment/README.md)
 - Decisions: [Define the cross-language evaluation protocol](https://github.com/redact-secret/redact-secret/blob/main/docs/decisions/2026-09-12-define-cross-language-evaluation-protocol.md), [Adopt measurement protocol v4](https://github.com/redact-secret/redact-secret-benchmarks/blob/main/docs/decisions/2026-09-17-adopt-measurement-protocol-v4.md)

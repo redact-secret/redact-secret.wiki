@@ -53,7 +53,7 @@ A new provider or family also needs a **taxonomy entry** first, because contract
 
 ## In the core repository
 
-1. **Write a grammar-freeze decision record.** Use an existing one as a template, such as [Pulumi](https://github.com/redact-secret/redact-secret/blob/main/docs/decisions/2026-09-21-freeze-pulumi-access-token-grammar.md) (T1 prefix, T2 body) or [Docker](https://github.com/redact-secret/redact-secret/blob/main/docs/decisions/2026-09-17-freeze-docker-pat-oat-exact-length-grammar.md). Record:
+1. **Write a grammar-freeze decision record.** Use an existing one as a template, such as [Pulumi](https://github.com/redact-secret/redact-secret/blob/main/docs/decisions/2026-09-17-freeze-precision-contracts-for-seven-provider-families.md) (T1 prefix, T2 body) or [Docker](https://github.com/redact-secret/redact-secret/blob/main/docs/decisions/2026-09-17-freeze-precision-contracts-for-seven-provider-families.md). Record:
    - the exact prefix, alphabet, and lengths, with sources and observation dates
    - what is deliberately out of scope, such as wrong case or a legacy format
    - the false-positive and false-negative tradeoff
@@ -96,4 +96,4 @@ A new provider or family also needs a **taxonomy entry** first, because contract
 
 - [CONTRIBUTION.md](https://github.com/redact-secret/redact-secret/blob/main/CONTRIBUTION.md), [CONVENTIONS.md](https://github.com/redact-secret/redact-secret/blob/main/CONVENTIONS.md), [synthetic regressions convention](https://github.com/redact-secret/redact-secret/blob/main/conventions/synthetic-secret-regressions.md)
 - [Evidence requirements](https://github.com/redact-secret/redact-secret/blob/main/docs/coverage/evidence-requirements.md), [detector inventory](https://github.com/redact-secret/redact-secret/blob/main/docs/coverage/detector-inventory.json)
-- Benchmarks: [support-status criteria](https://github.com/redact-secret/redact-secret-benchmarks/blob/main/docs/support-status.md), [taxonomy](https://github.com/redact-secret/redact-secret-benchmarks/blob/main/docs/taxonomy.md)
+- Benchmarks: [support-status criteria](https://github.com/redact-secret/redact-secret-benchmarks/blob/main/docs/specs/support-status.md), [taxonomy](https://github.com/redact-secret/redact-secret-benchmarks/blob/main/docs/specs/taxonomy.md)

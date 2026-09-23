@@ -70,7 +70,7 @@ Generated credential material is never committed. Only its SHA-256 manifest is.
 
 - `npm run bench` writes per-category JSON under `public/results/`, served by a small site (`/report`, `/coverage`, `/support`, `/how-to-read`, …).
 - `eval:publish` produces an allowlisted, schema-validated **public projection**. It contains no seeds, source paths, error text, or matched values.
-- Per-release comparisons are written up in [`docs/`](https://github.com/redact-secret/redact-secret-benchmarks/tree/main/docs), for example [beta-5-results.md](https://github.com/redact-secret/redact-secret-benchmarks/blob/main/docs/beta-5-results.md).
+- Per-release comparisons are written up in [`docs/`](https://github.com/redact-secret/redact-secret-benchmarks/tree/main/docs), for example [beta-5-results.md](https://github.com/redact-secret/redact-secret-benchmarks/blob/main/docs/reports/beta-5/results.md).
 - Family evidence feeds the [support matrix](Supported-Credentials).
 - Discovered defects enter the [finding promotion lifecycle](Finding-Promotion-Lifecycle).
 
@@ -84,5 +84,5 @@ Generated credential material is never committed. Only its SHA-256 manifest is.
 ## Sources
 
 - [Benchmarks README](https://github.com/redact-secret/redact-secret-benchmarks/blob/main/README.md), [scanner adapters](https://github.com/redact-secret/redact-secret-benchmarks/blob/main/scanners/README.md), [holdout lifecycle](https://github.com/redact-secret/redact-secret-benchmarks/blob/main/holdout/README.md)
-- [Measurement protocol v4](https://github.com/redact-secret/redact-secret-benchmarks/blob/main/docs/measurement-v4.md), [Evaluation engine v1.1](https://github.com/redact-secret/redact-secret-benchmarks/blob/main/docs/evaluation-engine-v1.1.md)
+- [Measurement protocol v4](https://github.com/redact-secret/redact-secret-benchmarks/blob/main/docs/specs/measurement-v4.md), [Evaluation engine v1.1](https://github.com/redact-secret/redact-secret-benchmarks/blob/main/docs/specs/evaluation-engine-v1.1.md)
 - Decisions: [Adopt measurement protocol v4](https://github.com/redact-secret/redact-secret-benchmarks/blob/main/docs/decisions/2026-09-17-adopt-measurement-protocol-v4.md), [Tighten evaluation accounting](https://github.com/redact-secret/redact-secret-benchmarks/blob/main/docs/decisions/2026-09-19-tighten-evaluation-accounting-v1-1.md)

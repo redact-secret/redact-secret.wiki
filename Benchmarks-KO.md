@@ -70,7 +70,7 @@
 
 - `npm run bench`는 카테고리별 JSON을 `public/results/` 아래에 쓰고, 작은 사이트(`/report`, `/coverage`, `/support`, `/how-to-read`, …)가 이를 제공합니다.
 - `eval:publish`는 허용 목록 기반이고 스키마 검증을 거친 **공개 투영본**을 만듭니다. 시드, 소스 경로, 오류 텍스트, 일치한 값은 들어 있지 않습니다.
-- 릴리스별 비교는 [`docs/`](https://github.com/redact-secret/redact-secret-benchmarks/tree/main/docs)에 정리되어 있습니다. 예: [beta-5-results.md](https://github.com/redact-secret/redact-secret-benchmarks/blob/main/docs/beta-5-results.md)
+- 릴리스별 비교는 [`docs/`](https://github.com/redact-secret/redact-secret-benchmarks/tree/main/docs)에 정리되어 있습니다. 예: [beta-5-results.md](https://github.com/redact-secret/redact-secret-benchmarks/blob/main/docs/reports/beta-5/results.md)
 - 계열 근거는 [지원 매트릭스](Supported-Credentials-KO)에 반영됩니다.
 - 발견된 결함은 [탐지 결과 승격 수명주기](Finding-Promotion-Lifecycle-KO)로 들어갑니다.
 
@@ -84,5 +84,5 @@
 ## 출처
 
 - [Benchmarks README](https://github.com/redact-secret/redact-secret-benchmarks/blob/main/README.md), [스캐너 어댑터](https://github.com/redact-secret/redact-secret-benchmarks/blob/main/scanners/README.md), [holdout 수명주기](https://github.com/redact-secret/redact-secret-benchmarks/blob/main/holdout/README.md)
-- [측정 프로토콜 v4](https://github.com/redact-secret/redact-secret-benchmarks/blob/main/docs/measurement-v4.md), [평가 엔진 v1.1](https://github.com/redact-secret/redact-secret-benchmarks/blob/main/docs/evaluation-engine-v1.1.md)
+- [측정 프로토콜 v4](https://github.com/redact-secret/redact-secret-benchmarks/blob/main/docs/specs/measurement-v4.md), [평가 엔진 v1.1](https://github.com/redact-secret/redact-secret-benchmarks/blob/main/docs/specs/evaluation-engine-v1.1.md)
 - 결정 기록: [Adopt measurement protocol v4](https://github.com/redact-secret/redact-secret-benchmarks/blob/main/docs/decisions/2026-09-17-adopt-measurement-protocol-v4.md), [Tighten evaluation accounting](https://github.com/redact-secret/redact-secret-benchmarks/blob/main/docs/decisions/2026-09-19-tighten-evaluation-accounting-v1-1.md)

@@ -24,7 +24,7 @@ A related family being detected is never taken as evidence for a variant. Each v
 The matrix is a pinned snapshot of benchmark evidence. Three rows above already have detectors in the core:
 
 - **`ASIA` (AWS STS temporary key) and `github_pat_` (GitHub fine-grained PAT):** matched in `0.1.0-beta.5`.
-- **`xoxp-` (Slack user token):** added after beta.5; see the [Slack user and rotation token grammar](https://github.com/redact-secret/redact-secret/blob/main/docs/decisions/2026-09-20-freeze-slack-user-and-rotation-token-grammar.md).
+- **`xoxp-` (Slack user token):** added after beta.5; see the [Slack user and rotation token grammar](https://github.com/redact-secret/redact-secret/blob/main/docs/decisions/2026-09-17-freeze-precision-contracts-for-seven-provider-families.md).
 
 These stay `unsupported` in the matrix until benchmark evidence is regenerated and re-pinned. Until then, treat them as "detected, but support not yet claimed".
 

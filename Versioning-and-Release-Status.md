@@ -80,7 +80,7 @@ The full procedure is in the [release runbook](https://github.com/redact-secret/
 
 ## The road to `0.1.0` stable
 
-The [v0.1.0 release-readiness checklist](https://github.com/redact-secret/redact-secret/blob/main/docs/release-readiness-v0.1.0.md) states six checkable release-engineering criteria. As of beta.5:
+The [v0.1.0 release-readiness checklist](https://github.com/redact-secret/redact-secret/blob/main/docs/releases/release-readiness-v0.1.0.md) states six checkable release-engineering criteria. As of beta.5:
 
 | # | Criterion | Status |
 |---|---|---|
@@ -96,6 +96,6 @@ The checklist covers release engineering only. Detection maturity is tracked sep
 ## Sources
 
 - [Release status](https://github.com/redact-secret/redact-secret/blob/main/docs/releases/status.md), [release runbook](https://github.com/redact-secret/redact-secret/blob/main/docs/releasing.md), [CHANGELOG.md](https://github.com/redact-secret/redact-secret/blob/main/CHANGELOG.md)
-- [v0.1.0 release-readiness checklist](https://github.com/redact-secret/redact-secret/blob/main/docs/release-readiness-v0.1.0.md), [beta.5 retrospective](https://github.com/redact-secret/redact-secret/blob/main/docs/audits/beta5-release-retrospective.md)
+- [v0.1.0 release-readiness checklist](https://github.com/redact-secret/redact-secret/blob/main/docs/releases/release-readiness-v0.1.0.md), [beta.5 retrospective](https://github.com/redact-secret/redact-secret/blob/main/docs/audits/beta5-release-retrospective.md)
 - [SECURITY.md: Supported versions](https://github.com/redact-secret/redact-secret/blob/main/SECURITY.md#supported-versions)
 - Decision: [Release bindings in lockstep](https://github.com/redact-secret/redact-secret/blob/main/docs/decisions/2026-09-09-release-bindings-in-lockstep.md)

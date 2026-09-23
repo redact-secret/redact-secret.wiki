@@ -24,7 +24,7 @@
 매트릭스는 벤치마크 근거를 고정한 스냅샷입니다. 위 표의 세 행은 이미 코어에 탐지기가 있습니다.
 
 - **`ASIA`(AWS STS 임시 키)와 `github_pat_`(GitHub fine-grained PAT):** `0.1.0-beta.5`에서 매칭됩니다.
-- **`xoxp-`(Slack user token):** beta.5 이후 추가되었습니다. [Slack user and rotation token grammar](https://github.com/redact-secret/redact-secret/blob/main/docs/decisions/2026-09-20-freeze-slack-user-and-rotation-token-grammar.md)를 참고하십시오.
+- **`xoxp-`(Slack user token):** beta.5 이후 추가되었습니다. [Slack user and rotation token grammar](https://github.com/redact-secret/redact-secret/blob/main/docs/decisions/2026-09-17-freeze-precision-contracts-for-seven-provider-families.md)를 참고하십시오.
 
 이 항목들은 벤치마크 근거를 다시 생성하고 다시 고정할 때까지 매트릭스에서 `unsupported`로 남습니다. 그때까지는 "탐지는 되지만 지원을 아직 주장하지 않음"으로 취급하십시오.
 

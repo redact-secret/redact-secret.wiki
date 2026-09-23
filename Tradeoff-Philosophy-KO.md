@@ -28,13 +28,13 @@
 
 이 중 어느 것도 인증에 쓸 수 없습니다. 이들을 탐지한 것은 순수한 오탐이었으며, 매일 실행되는 오탐 평가기가 찾아냈습니다. 이제 각각은 고유한 전체 문법으로 제외됩니다.
 
-결정 기록: [template references](https://github.com/redact-secret/redact-secret/blob/main/docs/decisions/2026-09-15-exclude-fully-delimited-template-references.md), [secret-manager references](https://github.com/redact-secret/redact-secret/blob/main/docs/decisions/2026-09-16-exclude-secret-manager-references.md), [Windows env and SQL bind parameters](https://github.com/redact-secret/redact-secret/blob/main/docs/decisions/2026-09-16-exclude-windows-env-and-sql-bind-parameter-references.md), [interpolation and command substitution](https://github.com/redact-secret/redact-secret/blob/main/docs/decisions/2026-09-16-exclude-interpolation-command-substitution-references.md).
+결정 기록: [template references](https://github.com/redact-secret/redact-secret/blob/main/docs/decisions/2026-09-15-exclude-fully-delimited-template-references.md), [secret-manager references](https://github.com/redact-secret/redact-secret/blob/main/docs/decisions/2026-09-15-exclude-fully-delimited-template-references.md), [Windows env and SQL bind parameters](https://github.com/redact-secret/redact-secret/blob/main/docs/decisions/2026-09-15-exclude-fully-delimited-template-references.md), [interpolation and command substitution](https://github.com/redact-secret/redact-secret/blob/main/docs/decisions/2026-09-15-exclude-fully-delimited-template-references.md).
 
 ### 재현율까지 고친 정밀도 수정: 할당은 줄 끝에서 멈춤
 
 예전에는 `password:` 같은 문맥 기반 할당에서 현재 줄이 비어 있으면 다음 줄에서 값을 가져왔습니다. 이 때문에 Kubernetes `secret:` 블록, OpenAPI 스키마, 터미널 기록의 `Password:` 프롬프트에서 오탐이 발생했습니다.
 
-값을 줄 종결자에서 멈추게 하자 이 오탐들이 해결되었습니다. 동시에 미탐 하나도 고쳐졌습니다. 지나치게 적극적인 건너뛰기가 다음 줄에 있는 자체 `password:` 키를 먹어 버리고 있었기 때문입니다. 결정 기록: [contextual assignment stops at the line](https://github.com/redact-secret/redact-secret/blob/main/docs/decisions/2026-09-15-contextual-assignment-stops-at-the-line.md).
+값을 줄 종결자에서 멈추게 하자 이 오탐들이 해결되었습니다. 동시에 미탐 하나도 고쳐졌습니다. 지나치게 적극적인 건너뛰기가 다음 줄에 있는 자체 `password:` 키를 먹어 버리고 있었기 때문입니다. 결정 기록: [contextual assignment stops at the line](https://github.com/redact-secret/redact-secret/blob/main/docs/decisions/2026-09-15-exclude-fully-delimited-template-references.md).
 
 ### 재현율 우선: 산문 속 `password=`
 
@@ -63,7 +63,7 @@ CI 변수에 들어 있는 base64 인코딩된 서비스 계정 키는 현재 �
 
 제공자 토큰의 경우 트레이드오프는 계열마다 한 번 **문법 고정**(grammar freeze)으로 정리됩니다. 결정 기록이 제공자 문서에 근거해 정확한 접두사, 문자 집합, 길이를 고정하며, 양성, 네거티브 트윈, 경계 픽스처를 함께 둡니다.
 
-고정된 후에는 그 문법을 바꾸는 일이 즉흥적인 정규식 수정이 아니라 검토를 거친 의도적인 사건이 됩니다. 예시: [OpenAI](https://github.com/redact-secret/redact-secret/blob/main/docs/decisions/2026-09-17-freeze-openai-api-key-grammar.md), [Docker PAT/OAT](https://github.com/redact-secret/redact-secret/blob/main/docs/decisions/2026-09-17-freeze-docker-pat-oat-exact-length-grammar.md), [seven provider families](https://github.com/redact-secret/redact-secret/blob/main/docs/decisions/2026-09-17-freeze-precision-contracts-for-seven-provider-families.md).
+고정된 후에는 그 문법을 바꾸는 일이 즉흥적인 정규식 수정이 아니라 검토를 거친 의도적인 사건이 됩니다. 예시: [OpenAI](https://github.com/redact-secret/redact-secret/blob/main/docs/decisions/2026-09-17-freeze-precision-contracts-for-seven-provider-families.md), [Docker PAT/OAT](https://github.com/redact-secret/redact-secret/blob/main/docs/decisions/2026-09-17-freeze-precision-contracts-for-seven-provider-families.md), [seven provider families](https://github.com/redact-secret/redact-secret/blob/main/docs/decisions/2026-09-17-freeze-precision-contracts-for-seven-provider-families.md).
 
 ## 릴리스는 양방향으로 게이트를 통과해야 함
 

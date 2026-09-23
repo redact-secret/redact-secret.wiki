@@ -104,5 +104,5 @@ sequenceDiagram
 
 - [Govern benchmark promotion](https://github.com/redact-secret/redact-secret-benchmarks/blob/main/docs/decisions/2026-09-18-govern-benchmark-promotion.md) (벤치마크 결정 기록)
 - [Govern benchmark regression promotion](https://github.com/redact-secret/redact-secret/blob/main/docs/decisions/2026-09-18-govern-benchmark-regression-promotion.md) (제품 결정 기록)
-- [후보 평가](https://github.com/redact-secret/redact-secret-benchmarks/blob/main/docs/candidate-evaluation.md)
+- [후보 평가](https://github.com/redact-secret/redact-secret-benchmarks/blob/main/docs/specs/candidate-evaluation.md)
 - [conformance/README.md: 벤치마크에서 비롯된 회귀](https://github.com/redact-secret/redact-secret/blob/main/conformance/README.md#benchmark-originated-regressions)
