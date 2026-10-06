@@ -82,7 +82,7 @@ A new provider or family also needs a **taxonomy entry** first, because contract
 
 1. Reproduce it with a **synthetic** value built from scratch. Never transform the reported one.
 2. Add a `regression`-tier fixture that fails before your fix (see [Conformance contract](Conformance-Contract#how-a-defect-becomes-a-fixture)).
-3. For an exclusion, match the **whole reference grammar**, not a prefix. Add its shape to the [shape inventory](https://github.com/redact-secret/redact-secret/blob/main/docs/audits/evidence/475/shape-inventory.json) with paired fixtures.
+3. For an exclusion, match the **whole reference grammar**, not a prefix. Add its shape to the [shape inventory](https://github.com/redact-secret/redact-secret/blob/main/docs/contracts/precision/shape-inventory.json) with paired fixtures.
 4. State the tradeoff. If the fix removes findings some test used to expect, keep those cases with a new label and reason; don't delete them.
 5. If the benchmarks found it, follow the [finding promotion lifecycle](Finding-Promotion-Lifecycle) and record both gates.
 

@@ -75,7 +75,7 @@
 
 **변이 출처.** 생성된 경계 사례는 `(grammar, seed, operation, ordinal)`을 기록합니다. 저장소 안의 결정적 생성기가 테스트를 실행할 때마다 이를 바이트 단위로 똑같이 다시 생성하므로, 사례가 주장하는 그대로임이 증명됩니다.
 
-**음성 형태 추적.** 문맥 기반 및 구조 기반 탐지기에서는 음성 커버리지를 원시 픽스처 개수가 아니라 제외된 *형태*별로 추적하며, 형태마다 양성과 음성 픽스처가 짝을 이룹니다. [형태 목록](https://github.com/redact-secret/redact-secret/blob/main/docs/audits/evidence/475/shape-inventory.json)을 참고하십시오.
+**음성 형태 추적.** 문맥 기반 및 구조 기반 탐지기에서는 음성 커버리지를 원시 픽스처 개수가 아니라 제외된 *형태*별로 추적하며, 형태마다 양성과 음성 픽스처가 짝을 이룹니다. [형태 목록](https://github.com/redact-secret/redact-secret/blob/main/docs/contracts/precision/shape-inventory.json)을 참고하십시오.
 
 ## 결함이 픽스처가 되는 과정
 

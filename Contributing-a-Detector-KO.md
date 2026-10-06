@@ -82,7 +82,7 @@ flowchart LR
 
 1. 처음부터 만든 **합성** 값으로 재현하십시오. 보고된 값을 변형해서는 절대 안 됩니다.
 2. 수정 전에는 실패하는 `regression` 등급 픽스처를 추가하십시오([적합성 계약](Conformance-Contract-KO#결함이-픽스처가-되는-과정) 참고).
-3. 제외 규칙은 접두사가 아니라 **참조 문법 전체**와 일치시키십시오. 해당 형태를 짝지은 픽스처와 함께 [형태 목록](https://github.com/redact-secret/redact-secret/blob/main/docs/audits/evidence/475/shape-inventory.json)에 추가하십시오.
+3. 제외 규칙은 접두사가 아니라 **참조 문법 전체**와 일치시키십시오. 해당 형태를 짝지은 픽스처와 함께 [형태 목록](https://github.com/redact-secret/redact-secret/blob/main/docs/contracts/precision/shape-inventory.json)에 추가하십시오.
 4. 트레이드오프를 명시하십시오. 수정으로 인해 기존 테스트가 기대하던 탐지 결과가 사라진다면, 해당 사례를 삭제하지 말고 새 레이블과 이유를 붙여 유지하십시오.
 5. 벤치마크에서 발견된 문제라면 [탐지 결과 승격 수명주기](Finding-Promotion-Lifecycle-KO)를 따르고 두 게이트를 모두 기록하십시오.
 

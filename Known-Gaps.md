@@ -58,7 +58,7 @@ Non-blocking engineering findings are tracked in the core repository:
 - [Deferred quality backlog](https://github.com/redact-secret/redact-secret/blob/main/docs/audits/deferred-quality-backlog.md): conformance, binding, CLI, CI, and supply-chain items. Two that a consumer can notice:
   - The `redact(input, findings)` API treats caller-supplied offsets differently across bindings.
   - A new provider type not listed in the default policy would silently fall back to `warn`.
-- [Residual detection-assurance evidence backlog](https://github.com/redact-secret/redact-secret/blob/main/docs/audits/detection-assurance-residual-evidence-backlog.md)
+- [Residual detection-assurance evidence backlog](https://github.com/redact-secret/redact-secret/blob/2816897f96c405c3eb8c87a0c70eba5df273c121/docs/audits/detection-assurance-residual-evidence-backlog.md)
 - [SECURITY.md](https://github.com/redact-secret/redact-secret/blob/main/SECURITY.md#authoritative-server-limits) still describes whole-input scanning as unbounded. That predates the beta.5 default bounds.
 
 ## Reporting a gap

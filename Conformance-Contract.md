@@ -75,7 +75,7 @@ Artifact qualification runs against **built artifacts**, not the source tree. So
 
 **Mutation provenance.** Generated boundary cases record `(grammar, seed, operation, ordinal)`. A deterministic generator in the repository regenerates them byte-for-byte on every test run, which proves they are what they claim to be.
 
-**Negative-shape tracking.** For contextual and structural detectors, negative coverage is tracked per excluded *shape*, each with a paired positive and negative fixture, not by raw fixture count. See the [shape inventory](https://github.com/redact-secret/redact-secret/blob/main/docs/audits/evidence/475/shape-inventory.json).
+**Negative-shape tracking.** For contextual and structural detectors, negative coverage is tracked per excluded *shape*, each with a paired positive and negative fixture, not by raw fixture count. See the [shape inventory](https://github.com/redact-secret/redact-secret/blob/main/docs/contracts/precision/shape-inventory.json).
 
 ## How a defect becomes a fixture
 

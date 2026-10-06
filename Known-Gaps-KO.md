@@ -58,7 +58,7 @@
 - [Deferred quality backlog](https://github.com/redact-secret/redact-secret/blob/main/docs/audits/deferred-quality-backlog.md): 적합성, 바인딩, CLI, CI, 공급망 항목. 사용자가 체감할 수 있는 두 가지는 다음과 같습니다.
   - `redact(input, findings)` API는 호출자가 제공한 오프셋을 바인딩마다 다르게 처리합니다.
   - 기본 정책에 없는 새 제공자 유형은 조용히 `warn`으로 대체됩니다.
-- [Residual detection-assurance evidence backlog](https://github.com/redact-secret/redact-secret/blob/main/docs/audits/detection-assurance-residual-evidence-backlog.md)
+- [Residual detection-assurance evidence backlog](https://github.com/redact-secret/redact-secret/blob/2816897f96c405c3eb8c87a0c70eba5df273c121/docs/audits/detection-assurance-residual-evidence-backlog.md)
 - [SECURITY.md](https://github.com/redact-secret/redact-secret/blob/main/SECURITY.md#authoritative-server-limits)는 여전히 전체 입력 스캔을 한도 없는 것으로 설명합니다. 이는 beta.5의 기본 한도보다 앞선 내용입니다.
 
 ## 공백 보고하기

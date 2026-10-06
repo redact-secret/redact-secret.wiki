@@ -96,6 +96,6 @@ flowchart LR
 ## 출처
 
 - [릴리스 현황](https://github.com/redact-secret/redact-secret/blob/main/docs/releases/status.md), [릴리스 런북](https://github.com/redact-secret/redact-secret/blob/main/docs/releasing.md), [CHANGELOG.md](https://github.com/redact-secret/redact-secret/blob/main/CHANGELOG.md)
-- [v0.1.0 릴리스 준비 체크리스트](https://github.com/redact-secret/redact-secret/blob/main/docs/releases/release-readiness-v0.1.0.md), [beta.5 회고](https://github.com/redact-secret/redact-secret/blob/main/docs/audits/beta5-release-retrospective.md)
+- [v0.1.0 릴리스 준비 체크리스트](https://github.com/redact-secret/redact-secret/blob/main/docs/releases/release-readiness-v0.1.0.md), [beta.5 회고](https://github.com/redact-secret/redact-secret/blob/2816897f96c405c3eb8c87a0c70eba5df273c121/docs/audits/beta5-release-retrospective.md)
 - [SECURITY.md: 지원 버전](https://github.com/redact-secret/redact-secret/blob/main/SECURITY.md#supported-versions)
 - 결정: [Release bindings in lockstep](https://github.com/redact-secret/redact-secret/blob/main/docs/decisions/2026-09-09-release-bindings-in-lockstep.md)
